@@ -224,25 +224,25 @@ section>p.back{border:2px solid var(--acc);border-top:0;margin:4px 12% 0;padding
 <h1>Probe</h1>
 <p class="sub">A food journal that looks beyond calories</p>
 
-<p class="intro">Probe is a 0-to-1 food journal that tracks nutrient coverage beyond calories and macros. It translates daily intake into four scores, surfaces the foods behind each number and lets people preview how a meal affects their day before logging it. I own product strategy and design, and direct the multi-agent AI workflow that builds the prototype.</p></div><div class="hero"><span class="im"><img src="probe/img/log.webp" alt="Logbook with meals in a grid"></span><span class="im"><img src="probe/img/home.webp" alt="Home, with four scores shown as columns"></span><span class="im"><img src="probe/img/immune.webp" alt="Immune and Cellular Defense score page, listing six nutrients"></span></div></div>
+<p class="intro">Probe is a 0-to-1 food journal that tracks nutrient coverage beyond calories and macros. It translates daily intake into four evidence-based scores, surfaces the foods behind each number, and lets users preview how a meal affects their day before logging. I own product strategy, systems design, and QA while directing a multi-agent workflow that builds the prototype.</p></div><div class="hero"><span class="im"><img src="probe/img/log.webp" alt="Logbook with meals in a grid"></span><span class="im"><img src="probe/img/home.webp" alt="Home, with four scores shown as columns"></span><span class="im"><img src="probe/img/immune.webp" alt="Immune and Cellular Defense score page, listing six nutrients"></span></div></div>
 <dl class="details"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Timeline</dt><dd>Dec 2026 – present</dd></div><div><dt>Tools</dt><dd>Figma, Claude, Codex, ChatGPT, Gemini Deep Research</dd></div></dl>
 <div class="split three snap"><div>
-<h3>Challenge</h3>
-<p>Translate uncertain nutrition science into scores people can scan, without false precision or fearmongering.</p></div><div>
-<h3>Key decisions</h3>
-<p>Compare four scores at once, score only what has a daily amount, and describe ingredients without grading them.</p></div><div>
-<h3>Status</h3>
-<p>Working prototype built through a gated AI workflow. Not yet tested with users.</p></div></div></div>
+<h3>Scope</h3>
+<p>0-to-1 iOS concept &amp; working prototype (in progress)</p></div><div>
+<h3>Core challenge</h3>
+<p>Translating uncertain nutrition science into scannable daily scores without false precision or fearmongering</p></div><div>
+<h3>Differentiator</h3>
+<p>Solo product &amp; design direction using a gated multi-agent engineering workflow</p></div></div></div>
 <section id="research">
 <h2>What research changed in my brief</h2>
-<p>The brief targets health-conscious people with baseline nutrition literacy who want insight beyond macro totals. I haven’t conducted user interviews yet, so this remains a working hypothesis to validate in early testing.</p>
-<p>Before designing the scoring model, I directed structured research through Gemini Deep Research. It covered human trials, nutrient reference values, food-rating apps and risk communication. Three core assumptions from my brief failed under scrutiny.</p>
+<p>The initial brief targets health-conscious users with baseline nutrition literacy who want insight beyond macro totals. Because I have not yet conducted user interviews, this remains a working hypothesis to validate in early testing.</p>
+<p>Before designing the scoring model, I ran structured literature and competitive reviews across human trials, nutrient reference values, food-rating apps, and risk-communication research. Three core assumptions from the original brief failed under scrutiny:</p>
 <table class="grid"><thead><tr><th scope="col"><p>My brief said</p></th><th scope="col"><p>What I found</p></th><th scope="col"><p>What I changed</p></th></tr></thead><tbody>
 <tr><td><p>Ring scores are “the sum of the scores of each of the foods the user has eaten.”</p></td><td><p>Three servings of one food could fill a ring and hide every other gap.</p></td><td><p>Each nutrient has a limit on how many points it can add.</p></td></tr>
 <tr><td><p>Score “lesser-known compounds such as prebiotics, antioxidants, lipids, polyphenols.”</p></td><td><p>Of 12 nutrients and compounds audited, six had no official daily amount to score against.</p></td><td><p>Compounds appear with their amounts and studies, but don’t add points.</p></td></tr>
 <tr><td><p>Include “a ring for ingredient safety.”</p></td><td><p>Labels rarely list how much of an additive a food contains, so a number would imply false precision.</p></td><td><p>Ingredient Review lists findings without a score.</p></td></tr></tbody></table>
 <h3 class="sub3">Six categories became four</h3>
-<p>Each category was evaluated against three criteria: strength of human-trial evidence, overlap with the others, and whether its name implied claims a food log can’t support.</p>
+<p>I evaluated each proposed category against three criteria: strength of human-trial evidence, conceptual overlap, and whether the label implied claims a food log cannot support.</p>
 <ol class="map">
 <li class=""><div><h4>Gut Health</h4><p>Food records can’t diagnose gut health.</p></div><p class="to">Digestive Function</p></li>
 <li class=""><div><h4>Heart &amp; Metabolism</h4><p>Strongest evidence from human trials.</p></div><p class="to">Heart &amp; Metabolism</p></li>
@@ -297,7 +297,7 @@ section>p.back{border:2px solid var(--acc);border-top:0;margin:4px 12% 0;padding
 </section>
 <section id="system">
 <h2>Typography and color</h2>
-<p>My brief asked for black with orange accents. After comparing palettes on the same Home layout, I chose Midnight because its high contrast keeps column heights legible at a glance.</p>
+<p>My brief asked for black with orange accents. After comparing palettes on the same Home layout, I chose Midnight because high figure-ground contrast kept the column heights legible at a glance.</p>
 <div class="visual"><div class="panel n3">
 <figure><span class="im"><img src="probe/img/blush.webp" alt="Home in Blush, with pale pink backgrounds and coral columns"></span><figcaption><b>Blush</b>Less contrast in the columns.</figcaption></figure>
 <figure><span class="im"><img src="probe/img/sky.webp" alt="Home in Sky, with pale blue backgrounds and columns"></span><figcaption><b>Sky</b>Columns blend into the background.</figcaption></figure>
@@ -310,7 +310,7 @@ section>p.back{border:2px solid var(--acc);border-top:0;margin:4px 12% 0;padding
 </section>
 <section id="ai">
 <h2>Directing AI agents</h2>
-<p>To build a working prototype without an engineering background, I designed a multi-agent workflow with approval gates. An orchestrator agent turns my decisions into scoped briefs for build and test agents. Work pauses at four points until I approve it.</p>
+<p>To build a working iOS prototype as a solo designer without an engineering background, I architected a gated multi-agent workflow. An orchestrator agent translates my product decisions into scoped specs for build and QA agents, pausing at four human-approval gates.</p>
 <ol class="gates"><li><div><h3>Vision</h3><p>Agents turn my brief into a product vision.</p></div><div class="me"><h4>I approve</h4><p>What Probe is for and what it won’t claim</p></div></li><li><div><h3>Features</h3><p>The orchestrator presents options, trade-offs and a recommendation.</p></div><div class="me"><h4>I decide</h4><p>Which option to build</p></div></li><li><div><h3>Mock-ups</h3><p>Agents draw interactive versions of each screen.</p></div><div class="me"><h4>I compare</h4><p>And pin comments on the screen</p></div></li><li><div><h3>Build</h3><p>Agents write and test the code. High-risk work gets an independent review.</p></div><div class="me"><h4>I try it</h4><p>And approve or reopen the work</p></div></li></ol>
 <p class="back">My comments become the next brief, and the cycle repeats.</p>
 <h3 class="sub3">How my feedback changed a screen</h3>
@@ -322,13 +322,13 @@ section>p.back{border:2px solid var(--acc);border-top:0;margin:4px 12% 0;padding
 <div><p class="tag">Agent brief and guardrails</p><p>“Show what a day is missing, let foods be tried without logging them, and rank foods by how much of the open gaps they fill. No recipes, shopping list, medical advice or change to scores.”</p><p>“An amount that is only a lower bound is never called missing.”</p></div></div>
 <div class="split"><div>
 <h3>Passed UI, failed data coverage</h3>
-<p>Agents marked search complete based on working screens, despite relying on a small sample dataset. I rejected the sign-off and supplied two USDA datasets.</p></div><div>
+<p>Agents marked search complete based on working interface states, despite relying on a small sample dataset. I rejected the sign-off and supplied two USDA datasets to replace the stubbed catalog.</p></div><div>
 <h3>Unassigned ownership caused duplicate work</h3>
-<p>Two agent sessions independently built the food catalog. Rather than discarding either, I had them compared. All 152 portion weights matched, leaving eight naming discrepancies to reconcile before merging.</p></div></div>
+<p>Two parallel agent sessions independently built the food catalog across isolated files. Rather than discarding either, I ran a diff audit: all 152 portion weights matched, leaving eight naming discrepancies to reconcile before merging.</p></div></div>
 </section>
 <section id="next">
 <h2>What I’d test next</h2>
-<p>Exploring 17 Home concepts and building a functional prototype before user testing front-loaded too much execution risk. Next time I’d test whether people understand a low-fidelity score before scaling the system.</p>
+<p>Exploring 17 Home concepts and building a functional prototype before user testing front-loaded too much execution risk. Going forward, I would test low-fidelity score comprehension before scaling the system.</p>
 <p>My next step is a set of short sessions on Home, a score page and Ingredient Review. I’d measure how many people can explain each one-word label, name the foods behind a score, and tell “Inconclusive evidence” from a warning. The scoring model and ingredient findings also need review from a nutrition expert, and the prototype needs testing on an iPhone.</p>
 <p class="small">Work in progress. Screens come from the working prototype and earlier mock-ups, and use sample data. Scores show how much of a day’s nutrient references the food covered. They don’t measure health. Probe isn’t affiliated with Yuka or EWG.</p></section></main></div><dialog aria-label="Screen preview"><div class="tools"><button id="prev" aria-label="Previous screen">←</button><span id="count"></span><button id="next" aria-label="Next screen">→</button><button id="close">Close</button></div><div id="view"></div>
 <p id="caption" aria-live="polite"></p></dialog></div>
