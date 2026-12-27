@@ -1,4 +1,5 @@
 import {readFileSync, writeFileSync, existsSync} from 'node:fs'
+/** @type {Record<string, string>} */
 const cases = {}
 for (const id of ['grubhub', 'probe', 'faebler']) {
   const html = readFileSync('cases/'+id+'.html', 'utf8')
