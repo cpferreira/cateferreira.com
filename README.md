@@ -9,7 +9,11 @@ Run `node build.mjs` with Node 20 or later, then `python3 -m http.server 8784 --
 
 ## Publishing
 
-Use the private GitHub repository `cpferreira/cateferreira.com` and connect only this repository to Netlify. The production branch is `main`. The build command and public directory are defined in netlify.toml. Review deploy previews before merging. After connecting the site, verify the production URL and both cateferreira.com and www.cateferreira.com over HTTPS. Keep DNS at GoDaddy and preserve existing mail and verification records.
+The site publishes to GitHub Pages. Every change to `main` runs `.github/workflows/publish.yml`, which builds the case studies and publishes `docs/`. In the repository settings, Pages must use GitHub Actions as its source. Follow each run in the Actions tab, then check the live site. Keep DNS at GoDaddy and preserve existing mail and verification records.
+
+To edit a case study in the browser, open its file in `cases/`, press the pencil, and commit. The build runs on GitHub.
+
+Netlify still hosts cateferreira.com until the domain is moved to GitHub Pages. After that, remove `netlify.toml` and the `_headers` step in `build.mjs`; GitHub Pages ignores both.
 
 To roll back a release, revert the relevant commit on a branch, rebuild and review before merging. Avoid rewriting shared history.
 
