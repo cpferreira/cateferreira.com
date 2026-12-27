@@ -4,7 +4,7 @@ window.PROJECTS = [
   { id: 'probe', station: 2, poster: ['Nutrition', 'past calories'], name: 'Probe', kind: 'App, in progress', short: 'Probe',
     line: 'A food journal that looks beyond calories.' },
   { id: 'faebler', station: 1, poster: ['A look for a', 'whole website'], name: 'Faebler', kind: 'Brand and images', short: 'Faebler',
-    line: 'Setting the visual style and page layouts for a company website.' },
+    line: 'Making images for a company website and its social media.' },
   { id: 'drawings', station: 3, poster: ['Made by hand'], name: 'Drawings', kind: 'Drawing and painting', short: 'Drawings',
     line: 'Work by hand: painting, drawing and drafting.' }
 ];
