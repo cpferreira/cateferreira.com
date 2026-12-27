@@ -104,7 +104,7 @@ main .im.update-label,#view .im.update-label{container-type:inline-size}
 main details{padding:0;overflow:hidden;border-radius:4px}main details summary:focus-visible{outline-offset:-4px}
 
 @media(min-width:1000px){aside a{padding-block:6px}}.lead .hero .im:last-child{left:50%;top:26%}
-.order-demo{display:grid;grid-template-columns:1fr minmax(245px,310px);gap:7%;margin-top:28px;max-width:905px}.order-demo p+p{margin-top:18px}.order-demo .panel{grid-template-columns:1fr;margin:0}.order-demo .panel .im{aspect-ratio:393/850}.order-demo .panel figure{flex-basis:100%}@media(max-width:740px){.order-demo{display:block}.order-demo .panel:not(#view){display:block;padding:0;width:min(100%,288px);margin:24px auto}}.top a span{display:inline;color:inherit}.top a{font-size:16px} .why{margin-top:clamp(28px,3vw,40px)}.why p{margin-top:8px}</style><div class="case"><header class="top"><a href="#back">← <span></span></a><button id="menu" aria-expanded="false" aria-controls="index">Contents</button></header><div class="wrap">
+.order-demo{display:grid;grid-template-columns:1fr minmax(245px,310px);gap:7%;margin-top:28px;max-width:905px}.order-demo p+p{margin-top:18px}.order-demo .panel{grid-template-columns:1fr;margin:0}.order-demo .panel .im{aspect-ratio:393/850}.order-demo .panel figure{flex-basis:100%}@media(max-width:740px){.order-demo{display:block}.order-demo .panel:not(#view){display:block;padding:0;width:min(100%,288px);margin:24px auto}}.top a span{display:inline;color:inherit}.top a{font-size:16px} .why{margin-top:clamp(28px,3vw,40px)}.why p{margin-top:8px}section>p:not(.go),.why p{max-width:none;font-size:clamp(17px,.55vw + 12.6px,20px)}section>p.small{font-size:15px}.go .btn{max-width:none}</style><div class="case"><header class="top"><a href="#back">← <span></span></a><button id="menu" aria-expanded="false" aria-controls="index">Contents</button></header><div class="wrap">
 <aside id="index"><nav aria-label="Contents"><i aria-hidden="true" style="display:none"></i><a href="#overview">Overview</a><a href="#research">Research</a><a href="#nutrition">Nutrition</a><a href="#allergies">Allergens</a><a href="#payment">Payment</a><a href="#changes">Order changes</a><a href="#supporting">Supporting improvements</a><a href="#system">Visual system</a><a href="#ai">Prototyping and QA</a><a href="#evaluation">Evaluation</a></nav></aside>
 <main><div id="overview"><div class="lead"><div class="copy"><div class="eyebrow">Independent student concept</div>
 <h1>Grubhub redesign</h1>
@@ -144,14 +144,14 @@ main details{padding:0;overflow:hidden;border-radius:4px}main details summary:fo
 <figure><span class="im capture"><img src="img/ghpay6.png" alt="Check the bag. Bear Bucks remains visible and editable above checkout."></span><figcaption><b>Check the bag</b>Bear Bucks remains visible and editable above checkout.</figcaption></figure>
 <figure><span class="im capture"><img src="img/ghpay8.png" alt="Verify the receipt. The same account appears on the order details screen."></span><figcaption><b>Verify the receipt</b>The same account appears on the order details screen.</figcaption></figure></div></section>
 <section id="changes">
-<h2>Editing a scheduled order</h2>
-<p>Students can reopen a scheduled order, add a forgotten item and save the changes without paying for a second order.</p><div class="panel n4">
+<h2>Editing or canceling a scheduled order</h2>
+<p>Students can reopen a scheduled order to add a forgotten item, change an item’s customizations or cancel it. Fixing a mistake doesn’t mean paying for a second order.</p><div class="panel n4">
 <figure><span class="im"><img src="img/edit-order.webp" alt="Orders page with a scheduled Caesar Salad order for 4:45 PM and an Edit order button"></span><figcaption><b>Open the order</b>Edit order sits on the scheduled order.</figcaption></figure>
 <figure><span class="im"><img src="img/edit-bag.webp" alt="The bag with one Caesar Salad and an Update order button"></span><figcaption><b>Return to the bag</b>The main button changes to Update order.</figcaption></figure>
 <figure><span class="im"><img src="img/edit-added.webp" alt="The bag with a Caesar Salad and a BBQ Salad, still scheduled for 4:45 PM"></span><figcaption><b>Add an item</b>A BBQ Salad joins the Caesar Salad.</figcaption></figure>
 <figure><span class="im"><img src="img/edit-updated.webp" alt="Orders page listing both salads with a new total of $29.20"></span><figcaption><b>Save the changes</b>The total updates. Pickup stays at 4:45 PM.</figcaption></figure></div>
 <div class="why"><h3>Trade-off: when an order locks</h3>
-<p>This was my hardest decision because it depends on the kitchen as well as the student. Letting students edit any order would be simpler to explain, but the kitchen starts ASAP orders right away. I locked those and kept scheduled orders editable until about 20 minutes before pickup.</p></div>
+<p>This was my hardest decision because it depends on the kitchen as well as the student. Letting students change any order would be simpler to explain, but the kitchen starts ASAP orders right away. I locked those and let students edit or cancel scheduled orders until about 20 minutes before pickup.</p></div>
 </section>
 <section id="supporting">
 <h2>Supporting improvements</h2>
