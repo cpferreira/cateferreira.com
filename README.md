@@ -6,7 +6,6 @@ Run `node build.mjs` with Node 20 or later, then `python3 -m http.server 8784 --
 
 - Edit the train, navigation, contact details and drawings in `docs/index.html` and `docs/scripts/portfolio.js`. Keep JavaScript in local files because the production content security policy blocks inline scripts. Card descriptions live in `docs/scripts/shared.js`.
 - Edit case studies in `cases/*.html`. Run the build and commit `docs/scripts/studies.js` with the source. Project navigation and media controls live in `docs/scripts/viewer.js`.
-- The edit-order video in `docs/video/` shows a BBQ Salad added to a Caesar Salad order with pickup unchanged.
 
 ## Publishing
 

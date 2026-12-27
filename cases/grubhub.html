@@ -111,31 +111,18 @@ main details{padding:0;overflow:hidden;border-radius:4px}main details summary:fo
 <p class="sub">Campus ordering at WashU</p>
 
 <p class="intro">I redesigned Grubhub’s campus ordering flow so WashU students can see nutrition totals and allergen warnings as they customize a meal, confirm how they’ll pay and correct a scheduled order after checkout.</p><a target="_blank" rel="noopener" class="btn" href="https://www.figma.com/proto/32hOxbwZwCkYronGoyQyOH/WashU-Dining-%E2%80%93-Grubhub-Redesign?node-id=6-2">Try the prototype<svg class="external-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div><div class="hero"><span class="im"><img src="img/collins.webp" alt="Redesigned restaurant page for Collins Farms"></span><span class="im"><img src="img/home.webp" alt="Redesigned home screen"></span><span class="im"><img src="img/salad.webp" alt="Redesigned build-your-own salad page"></span></div></div>
-<dl class="details"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Timeline</dt><dd>Nov – Dec 2026</dd></div><div><dt>Tools</dt><dd>Figma, Claude</dd></div></dl>
-<div class="summary"><div>
-<h3>Problem</h3>
-<p>Students could miss important ingredient and payment details before ordering.</p></div><div>
-<h3>Approach</h3>
-<p>Student feedback, an interface audit and interactive prototyping.</p></div><div>
-<h3>Outcome</h3>
-<p>An interactive prototype where students can browse 16 campus menus, customize meals and edit scheduled orders.</p></div><div>
-<h3>Validation</h3>
-<p>Prototype checks completed. A moderated usability study is planned.</p></div></div></div>
+<dl class="details"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Timeline</dt><dd>Nov – Dec 2026</dd></div><div><dt>Tools</dt><dd>Figma, Claude</dd></div></dl></div>
 <section id="research">
-<h2>Where students needed more control</h2><div class="split"><div>
-<h3>Student feedback</h3>
-<p>Five students wanted a clearer nutritional breakdown. Three said they’d accidentally paid with the wrong card.</p></div><div>
-<h3>Interface audit</h3>
-<p>Allergen information was easy to miss, and students couldn’t edit submitted orders. I also found that Home lacked a Favorites list and restaurant pages omitted closing times.</p></div></div><details><summary>Review the original ordering flow</summary><div class="panel n4 plain">
+<h2>Where students needed more control</h2>
+<p>Five students told me they wanted a clearer nutritional breakdown, and three had accidentally paid with the wrong card. I reviewed the original ordering flow to see where that information gets lost.</p><div class="panel n4 plain">
 <figure><span class="im"><img src="img/now-list.webp" alt="Current app: a long list of large restaurant cards"></span><figcaption><b>Favorites</b>A heart saves a restaurant, but Home has no list of favorites.</figcaption></figure>
 <figure><span class="im"><img src="img/now-place.webp" alt="Current app: a restaurant page that says Open now"></span><figcaption><b>Hours</b>“Open now” leaves the closing time unclear.</figcaption></figure>
 <figure><span class="im"><img src="img/now-item.webp" alt="Current app: an item page with a required allergy question"></span><figcaption><b>Item details</b>Allergens appear in small gray text. Nutrition totals are hard to find.</figcaption></figure>
 <figure><span class="im"><img src="img/now-bag.webp" alt="Current app: the bag, with a total but no payment method"></span><figcaption><b>Payment</b>The bag shows the total without identifying the payment method.</figcaption></figure></div>
-</details></section>
+</section>
 <section id="nutrition">
 <h2>Seeing how each choice changes a meal</h2>
-<p>A fixed menu item shows its nutrition immediately. Custom items start at zero. I pinned calories, protein, carbs and fat above the options so students can see the totals change as they add ingredients.</p>
-<p>I made the calculator optional so students who prefer to order without seeing calorie counts can hide it while they customize their meal.</p><div class="panel n2 ">
+<p>I pinned calories, protein, carbs and fat above the options so students can see the totals change as they add ingredients. Students who’d rather not see calorie counts can hide the calculator.</p><div class="panel n2 ">
 <figure><span class="im"><img src="img/croissant.webp" alt="Smoked Salmon Croissant page with 652 calories already shown"></span><figcaption><b>Fixed item</b>The breakdown appears when the item opens.</figcaption></figure>
 <figure><span class="im"><video controls src="video/macros.mp4" poster="img/salad.webp" width="590" height="1278" muted loop playsinline preload="metadata" role="img" aria-label="A salad starts at 0 calories; romaine, avocado, chickpeas and chicken bring it to 469"></video></span><figcaption><b>Custom item</b>The totals update as each ingredient goes into the salad.</figcaption></figure></div>
 </section>
@@ -145,34 +132,30 @@ main details{padding:0;overflow:hidden;border-radius:4px}main details summary:fo
 <figure><span class="im sheet" style="--under:url(img/allergy-item.webp)"><img src="img/allergy-set.webp" alt="Allergy sheet with milk and egg selected"></span><figcaption><b>Saved preferences</b>Milk and egg are selected.</figcaption></figure>
 <figure><span class="im"><img src="img/allergy-item.webp" alt="Caesar Salad page with red warnings: contains milk and contains egg, on your allergy list"></span><figcaption><b>Allergen warning</b>The salad lists both selected allergies.</figcaption></figure>
 <figure><span class="im"><img src="img/allergy-option.webp" alt="Salad options with a red milk icon beside cheddar and parmesan, and a red egg icon beside egg"></span><figcaption><b>Ingredient options</b>Icons flag additions such as cheese and egg.</figcaption></figure></div>
-
-<p class="note"><strong>Incomplete records</strong> I’d verify ingredient data with dining staff and add a separate state for missing information. Otherwise, a missing warning could imply safety.</p></section>
+</section>
 <section id="payment">
 <h2>Confirming the payment method</h2>
-<p>Students can check their balance on Home and confirm the account in the bag. Since Meal Points only work on campus, the prototype offers Bear Bucks for off-campus orders.</p><div class="panel n4">
+<p>Students can check their balance on Home and confirm the account in the bag. Since Meal Points only work on campus, the prototype offers Bear Bucks for off-campus orders.</p><div class="panel n3">
 <figure><span class="im capture"><img src="img/ghpay1.png" alt="Compare accounts. Meal Points is selected. Each option lists where it works."></span><figcaption><b>Compare accounts</b>Meal Points is selected. Each option lists where it works.</figcaption></figure>
-<figure><span class="im capture"><img src="img/ghpay2.png" alt="Choose Bear Bucks. Home updates to show the selected account and its balance."></span><figcaption><b>Choose Bear Bucks</b>Home updates to show the selected account and its balance.</figcaption></figure>
 <figure><span class="im capture"><img src="img/ghpay6.png" alt="Check the bag. Bear Bucks remains visible and editable above checkout."></span><figcaption><b>Check the bag</b>Bear Bucks remains visible and editable above checkout.</figcaption></figure>
-<figure><span class="im capture"><img src="img/ghpay8.png" alt="Verify the receipt. The same account appears on the order details screen."></span><figcaption><b>Verify the receipt</b>The same account appears on the order details screen.</figcaption></figure></div><details><summary>Why show payment on Home and in the bag?</summary>
-<div class="compare"><div><b>Checkout only</b><span>Keeps Home focused on browsing. Students may discover restrictions late.</span></div><div><b>Home only</b><span>Shows eligibility early. Changing accounts can mean leaving the bag.</span></div><div><b>Home and bag <em>Selected</em></b><span>Supports both decisions. The selected account must stay in sync across screens.</span></div></div></details></section>
+<figure><span class="im capture"><img src="img/ghpay8.png" alt="Verify the receipt. The same account appears on the order details screen."></span><figcaption><b>Verify the receipt</b>The same account appears on the order details screen.</figcaption></figure></div></section>
 <section id="changes">
-<h2>Editing a scheduled order</h2><div class="order-demo"><div>
-<p>Students can reopen a scheduled order, add another item and save the changes without canceling or starting over.</p>
-<p>In the bag, the primary action changes to <b>Update order</b> so students know they’re editing an existing purchase.</p>
-<p class="note"><strong>Proposed cutoff</strong> The prototype allows changes until about 20 minutes before pickup. I’d confirm the timing with dining staff.</p></div>
-<div class="panel">
-<figure><span class="im"><video controls src="video/Grubhub-edit-order.mp4" poster="img/scheduled.webp" muted loop playsinline preload="metadata" aria-label="Edit a scheduled Caesar Salad order, add a BBQ Salad, and confirm both items for 4:45 PM."></video></span><figcaption>A BBQ Salad joins the original Caesar Salad. Pickup stays at 4:45 PM.</figcaption></figure></div></div></section>
+<h2>Editing a scheduled order</h2>
+<p>Students can reopen a scheduled order, add another item and save the changes without canceling or starting over. The prototype allows changes until about 20 minutes before pickup.</p><div class="panel n4">
+<figure><span class="im"><img src="img/edit-order.webp" alt="Orders page with a scheduled Caesar Salad order for 4:45 PM and an Edit order button"></span><figcaption><b>Open the order</b>Edit order sits on the scheduled order.</figcaption></figure>
+<figure><span class="im"><img src="img/edit-bag.webp" alt="The bag with one Caesar Salad and an Update order button"></span><figcaption><b>Return to the bag</b>The main button changes to Update order.</figcaption></figure>
+<figure><span class="im"><img src="img/edit-added.webp" alt="The bag with a Caesar Salad and a BBQ Salad, still scheduled for 4:45 PM"></span><figcaption><b>Add an item</b>A BBQ Salad joins the Caesar Salad.</figcaption></figure>
+<figure><span class="im"><img src="img/edit-updated.webp" alt="Orders page listing both salads with a new total of $29.20"></span><figcaption><b>Save the changes</b>The total updates. Pickup stays at 4:45 PM.</figcaption></figure></div>
+</section>
 <section id="favorites">
 <h2>Returning to a favorite restaurant</h2>
-<p>I added a Favorites row above All Locations on Home so students can open a saved menu in one tap without searching the full restaurant list.</p>
-<p>I moved search above the restaurant cards so it wouldn’t cover them. I replaced storefront photos with images of dishes to give students a preview of what each restaurant serves.</p><div class="panel n3 ">
-<figure><span class="im"><img src="img/v-first.webp" alt="First home screen, dark, with Meal Points, favorites and restaurants grouped by type"></span><figcaption><b>First layout</b>Favorites sit above All Locations, but search overlaps the bottom row.</figcaption></figure>
-<figure><span class="im"><img src="img/v-mid.webp" alt="Mid-stage home screen, cream and orange"></span><figcaption><b>Revised layout</b>Search moves up and food photos replace storefronts.</figcaption></figure>
-<figure class=last><span class="im"><img src="img/home.webp" alt="Final home screen, cream and orange, with a Sort button"></span><figcaption><b>Selected design</b>Students can open a favorite directly or sort the full list.</figcaption></figure></div>
+<p>I added a Favorites row to Home so students can open a saved menu in one tap. Between the first and final designs, I moved search above the restaurant cards so it wouldn’t cover them and replaced storefront photos with dishes.</p><div class="panel n2 ">
+<figure><span class="im"><img src="img/v-first.webp" alt="First home screen, dark, with Meal Points, favorites and restaurants grouped by type"></span><figcaption><b>First layout</b>Search overlaps the bottom row of restaurants.</figcaption></figure>
+<figure class=last><span class="im"><img src="img/home.webp" alt="Final home screen, cream and orange, with a Sort button"></span><figcaption><b>Final design</b>Students can open a favorite directly or sort the full list.</figcaption></figure></div>
 </section>
 <section id="hours">
 <h2>Knowing when a restaurant closes</h2>
-<p>“Open now” doesn’t tell a student whether there’s time to order between classes. I paired the closing time with the restaurant’s status and kept the pickup estimate separate. Students can still browse a closed menu and schedule pickup if the location reopens later that day.</p><div class="panel n3">
+<p>“Open now” doesn’t tell a student whether there’s time to order between classes. I paired the closing time with the restaurant’s status, and students can still browse a closed menu to plan ahead.</p><div class="panel n3">
 <figure><span class="im "><img src="img/stanley.webp" alt="Open. The restaurant lists its closing time."></span><figcaption><b>Open</b>The restaurant lists its closing time.</figcaption></figure>
 <figure><span class="im capture"><img src="img/ghpay4.png" alt="Closing soon. Collins Farms closes at 5 PM. Pickup takes about five minutes."></span><figcaption><b>Closing soon</b>Collins Farms closes at 5 PM. Pickup takes about five minutes.</figcaption></figure>
 <figure><span class="im "><img src="img/spice.webp" alt="Closed. The menu stays available for planning ahead."></span><figcaption><b>Closed</b>The menu stays available for planning ahead.</figcaption></figure></div></section>
@@ -191,13 +174,12 @@ main details{padding:0;overflow:hidden;border-radius:4px}main details summary:fo
 <p>An empty salad showed a milk warning during a test order. I directed a fix across custom items so the totals and warnings reflect the selected ingredients.</p></div><div>
 <h3>Incorrect item links</h3>
 <p>I directed an automated audit across 16 menus covering 35 items and about 120 option combinations. It identified 24 cards that opened the wrong item. I had those links corrected.</p></div></div>
-<p class="note">Ingredient accuracy and student task completion still need separate verification.</p></section>
+</section>
 <section id="evaluation">
 <h2>What I’d test next</h2>
 <p>I built all 16 menus before another student tried the prototype. Next time I’d test one menu before reusing its components.</p>
 <p>I’d also observe a lunch rush and ask dining staff when orders become final. Kitchen status may be a better trigger than a fixed deadline.</p>
-<h3 class="subhead">Proposed usability study</h3>
-<p>I’d record task completion, hesitation, errors and requests for help, then retest the revised design.</p><div class="tasks"><div><b>Scenario</b><b>What I’d observe</b></div><div><span>Compare protein totals as you build a salad.</span><span>Do students notice the totals change as they select ingredients?</span></div><div><span>Customize a meal with a sample profile that lists a milk allergy.</span><span>Can they identify which ingredient triggered the warning?</span></div><div><span>Pay with Bear Bucks instead of Meal Points.</span><span>Can students switch accounts and verify the selection before checkout?</span></div><div><span>Add a BBQ Salad to a scheduled Caesar Salad order.</span><span>Can they confirm both items and the original pickup time?</span></div><div><span>Return to a restaurant you’ve saved.</span><span>Do students find Favorites or search the full list?</span></div><div><span>Choose a restaurant for pickup between classes.</span><span>Can they distinguish closing time from estimated pickup time?</span></div></div>
+<p>My next step is a moderated usability study. Students would customize a meal, switch payment accounts and edit a scheduled order, and I’d record where they hesitate or make errors.</p>
 <p class="small">Independent concept, unaffiliated with Grubhub or WashU Dining. Nutrition values use published WashU Dining data where available and estimates elsewhere. Food photography comes from the restaurants’ Grubhub listings.</p>
 <p class="go"><a target="_blank" rel="noopener" class="btn" href="https://www.figma.com/proto/32hOxbwZwCkYronGoyQyOH/WashU-Dining-%E2%80%93-Grubhub-Redesign?node-id=6-2">Try the prototype<svg class="external-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M5 4h11v11"/></svg></a></p></section></main></div><dialog aria-label="Screen preview"><div class="tools"><button id="prev" aria-label="Previous screen">←</button><span id="count"></span><button id="next" aria-label="Next screen">→</button><button id="close">Close</button></div><div id="view"></div>
 <p id="caption" aria-live="polite"></p></dialog></div>
