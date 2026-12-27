@@ -197,13 +197,11 @@ section>p.small{font-size:15px}
 .sub3{font-size:clamp(21px,1.8vw,25px);margin-top:clamp(36px,3.6vw,54px)}.sub3+p{margin-top:8px}section>p+p.small,.panel+p.small{margin-top:22px}p.small+p{margin-top:var(--in)!important}
 h4{margin:0;font:650 16px/1.35 Figtree,sans-serif}
 .grid{width:100%;border-collapse:collapse;margin-top:var(--in);table-layout:fixed}.grid th,.grid td{text-align:left;vertical-align:top;padding:14px 22px 14px 0;border-bottom:1px solid #c9c6bf}.grid th{border-bottom:2px solid var(--ink);padding-top:0}.grid th p{font-size:15px;font-weight:600;color:var(--soft)}.grid td p{font-size:17px;line-height:1.45}.grid td:last-child{background:#eef3fd;padding-inline:18px}.grid th:last-child{padding-left:18px}
-.map{list-style:none;margin:var(--in) 0 0;padding:0;display:grid;grid-template-columns:1fr clamp(50px,9vw,120px) minmax(0,.8fr);row-gap:10px}.map li{display:contents}.map li>div{grid-column:1;border:2px solid var(--ink);padding:11px 16px}.map li p{font-size:15px;line-height:1.4;margin-top:2px;color:var(--soft)}.map h4{font-size:17px}
-.map li>div{position:relative}.map li>div::after{content:"";position:absolute;left:100%;top:50%;margin-left:2px;width:clamp(50px,9vw,120px);height:0;border-top:2px solid var(--acc)}
-.map .to{grid-column:3;margin:0;background:var(--acc);color:#fff;font-weight:650;font-size:17px;padding:11px 16px;display:flex;align-items:center;max-width:none}.map .join .to{grid-row:3/span 2}.map .gone .to{background:none;color:var(--soft);border:2px dashed #8c8993}.map .gone h4{text-decoration:line-through;text-decoration-thickness:1.5px}.map .gone>div{border-style:dashed;border-color:#8c8993}.map .gone>div::after{border-top-style:dashed;border-color:#8c8993}
+.merge{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(16px,2.4vw,32px);align-items:center;margin-top:22px}.merge ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.merge li{border:2px solid var(--ink);padding:9px 14px;font-size:16px;font-weight:600;line-height:1.3;display:flex;align-items:center}.merge .now li{background:var(--acc);border-color:var(--acc);color:#fff;min-height:62px}.merge>span{font:700 28px/1 Figtree,sans-serif;color:var(--acc)}
 .decision{margin-top:clamp(34px,3.6vw,54px)}.decision+.decision{border-top:1px solid #c9c6bf;padding-top:clamp(34px,3.6vw,54px)}.decision>.tag{color:var(--acc);font-weight:700;font-size:15px}.decision .big{font-size:clamp(23px,2.1vw,31px);letter-spacing:-.02em;margin-top:4px}.decision>p:not(.tag){margin-top:12px;max-width:none;font-size:clamp(17px,.55vw + 12.6px,20px)}
 .record{display:grid;grid-template-columns:repeat(3,1fr);margin-top:var(--in);border-left:4px solid var(--acc);background:#eef3fd}.record>div{padding:18px 20px}.record p{margin-top:5px;font-size:17px;line-height:1.5}.record h4{color:var(--acc)}
 .types.two{grid-template-columns:repeat(2,minmax(0,250px));gap:20px}.types figcaption b{display:block}
-.anno{display:grid;grid-template-columns:minmax(0,1.75fr) 1fr;gap:clamp(28px,4vw,54px);align-items:center;margin-top:var(--in)}.anno .panel.n2{grid-template-columns:1fr 1fr;gap:28px;margin:0}.shot{position:relative;display:block}.pin{position:absolute;right:-13px;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font:700 15px/28px Figtree,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff}
+.anno{display:grid;grid-template-columns:minmax(0,330px) 1fr;gap:clamp(28px,4vw,54px);align-items:center;margin-top:var(--in)}.anno .panel.n2{grid-template-columns:1fr 1fr;gap:28px;margin:0}.shot{position:relative;display:block}.pin{position:absolute;right:-13px;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font:700 15px/28px Figtree,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff}
 .notes{list-style:none;counter-reset:n;margin:0;padding:0}.notes li{counter-increment:n;position:relative;padding:0 0 0 42px;font-size:17px;line-height:1.45}.notes li+li{margin-top:18px}.notes li::before{content:counter(n);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font:700 15px/28px Figtree,sans-serif;text-align:center}.notes b{display:block}
 .beside{display:grid;grid-template-columns:1fr minmax(0,265px);gap:clamp(28px,4.5vw,64px);align-items:start;margin-top:12px}.beside p{max-width:none;font-size:clamp(17px,.55vw + 12.6px,20px)}.beside p+p{margin-top:16px}.beside .record{grid-template-columns:1fr}.beside .record>div{padding:14px 20px}.beside .record>div+div{padding-top:0}.beside .record p{font-size:17px}.panel.n1{grid-template-columns:1fr;margin-top:6px}
 .visual{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:clamp(24px,3vw,40px);margin-top:var(--in)}.visual .panel.n3{margin:0;gap:20px;grid-template-columns:repeat(3,1fr)}.types.one{grid-template-columns:1fr;margin:0;gap:14px;align-content:start}.types.one figcaption{margin-top:7px;font-size:15px}
@@ -211,12 +209,15 @@ h4{margin:0;font:650 16px/1.35 Figtree,sans-serif}
 section>p.back{border:2px solid var(--acc);border-top:0;margin:4px 12% 0;padding:12px 12px 10px;text-align:center;font-size:16px;color:var(--soft);max-width:none}
 .change{display:grid;grid-template-columns:1fr minmax(0,.85fr) 1fr;gap:clamp(18px,2.4vw,32px);align-items:center;margin-top:20px}.change img{border:2px solid var(--ink)}.said{border-left:4px solid var(--acc);padding:4px 0 4px 18px}.said h4{color:var(--acc)}.said p{margin-top:12px;font-size:18px;line-height:1.4;font-weight:550}.change img{cursor:zoom-in}
 .brief{display:grid;grid-template-columns:1fr 1.5fr;margin-top:20px;border:2px solid var(--ink)}.brief>div{padding:18px 20px}.brief>div+div{border-left:2px solid var(--ink);background:#eef3fd}.brief p{font-size:17px;line-height:1.5}.brief p+p{margin-top:10px}.brief .tag{font-size:15px;font-weight:600;color:var(--soft)}
-@media(max-width:999px){.gates{grid-template-columns:1fr 1fr}.gates li:nth-child(3)>div:first-child::before{display:none}.anno{grid-template-columns:1fr}.anno .panel.n2{max-width:560px}.visual{grid-template-columns:1fr}.types.one{grid-template-columns:repeat(3,1fr)}section>p.back{border:0;margin:16px 0 0;padding:0;text-align:left}}
-@media(max-width:740px){.beside{grid-template-columns:1fr}.beside .panel.n1:not(#view){display:block;overflow:visible;margin:0;padding:0;max-width:262px}.types.two{grid-template-columns:1fr 1fr}.record{grid-template-columns:1fr}.record>div{padding:14px 18px}.record>div+div{padding-top:0}
+.panel .im video{display:block;width:100%;height:100%;object-fit:cover;object-position:top;background:#0a1630}.panel .im:has(video){cursor:auto}.anno .panel.n1{margin:0}.anno .notes{max-width:470px}
+.steps th:first-child,.steps td:first-child{width:17%}.rules{margin:16px 0 0;padding:0 0 0 1.2em;columns:2;column-gap:48px;font-size:17px;line-height:1.5}.rules li{break-inside:avoid;padding:0 0 9px 4px}.rules li::marker{color:var(--acc)}
+section>p.result{margin-top:16px;border-left:4px solid var(--acc);padding-left:16px}.result b{margin-right:6px}.split.first{margin-top:18px}
+@media(max-width:999px){.gates{grid-template-columns:1fr 1fr}.gates li:nth-child(3)>div:first-child::before{display:none}.anno{grid-template-columns:minmax(0,290px) 1fr}.visual{grid-template-columns:1fr}.types.one{grid-template-columns:repeat(3,1fr)}section>p.back{border:0;margin:16px 0 0;padding:0;text-align:left}}
+@media(max-width:740px){.anno,.beside{grid-template-columns:1fr}.beside .panel.n1:not(#view){display:block;overflow:visible;margin:0;padding:0;max-width:262px}.types.two{grid-template-columns:1fr 1fr}.record{grid-template-columns:1fr}.record>div{padding:14px 18px}.record>div+div{padding-top:0}
 .anno .panel.n2:not(#view){margin:0 calc(-1*var(--m)) 0;gap:26px;max-width:none}.pin{right:-11px}.visual .panel.n3:not(#view){margin:0 calc(-1*var(--m)) 0}.types.one{grid-template-columns:1fr}
-.map{grid-template-columns:1fr 22px minmax(0,.72fr)}.map li>div::after{width:22px}.map li>div,.map .to{padding:10px 12px}.map h4,.map .to{font-size:16px}.map .to{line-height:1.3}
+.merge{grid-template-columns:1fr;justify-items:center}.merge ul{width:100%}.merge>span{transform:rotate(90deg)}.anno .panel.n1:not(#view){display:block;overflow:visible;margin:0;padding:0;max-width:290px}
 .grid thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.grid,.grid tbody,.grid tr,.grid td{display:block}.grid tr{border-top:2px solid var(--ink);padding:12px 0 18px}.grid td{border:0;padding:0 0 8px}.grid td:first-child p{font-weight:600}.grid td:last-child{padding:10px 14px}
-.change{grid-template-columns:1fr}.change figure{max-width:340px}.brief{grid-template-columns:1fr}.brief>div+div{border-left:0;border-top:2px solid var(--ink)}}
+.rules{columns:1}.steps td:first-child{width:auto}.change{grid-template-columns:1fr}.change figure{max-width:340px}.brief{grid-template-columns:1fr}.brief>div+div{border-left:0;border-top:2px solid var(--ink)}}
 @media(max-width:560px){.gates{grid-template-columns:1fr;gap:34px}.gates li{row-gap:0}.gates .me::before{display:none}.gates li+li>div:first-child::before{display:block!important;content:"↓";right:auto;left:0;top:-18px;width:100%;margin:0}}
 </style><div class="case"><header class="top"><a href="#back">← <span></span></a><button id="menu" aria-expanded="false" aria-controls="index">Contents</button></header><div class="wrap">
 <aside id="index"><nav aria-label="Contents"><i aria-hidden="true"></i><a href="#overview">Overview</a><a href="#research">Research</a><a href="#decisions">Key decisions</a><a href="#daily">Daily routine</a><a href="#system">Visual system</a><a href="#ai">Directing AI</a><a href="#next">Next steps</a></nav></aside>
@@ -224,14 +225,14 @@ section>p.back{border:2px solid var(--acc);border-top:0;margin:4px 12% 0;padding
 <h1>Probe</h1>
 <p class="sub">A food journal that looks beyond calories</p>
 
-<p class="intro">Probe is a 0-to-1 food journal that tracks nutrient coverage beyond calories and macros. It translates daily intake into four evidence-based scores, surfaces the foods behind each number, and lets users preview how a meal affects their day before logging. I own product strategy, systems design, and QA while directing a multi-agent workflow that builds the prototype.</p></div><div class="hero"><span class="im"><img src="probe/img/log.webp" alt="Logbook with meals in a grid"></span><span class="im"><img src="probe/img/home.webp" alt="Home, with four scores shown as columns"></span><span class="im"><img src="probe/img/immune.webp" alt="Immune and Cellular Defense score page, listing six nutrients"></span></div></div>
+<p class="intro">Probe is a 0-to-1 food journal that tracks nutrient coverage beyond calories and macros. It translates daily intake into four evidence-based scores, surfaces the foods behind each number, and lets users preview how a meal affects their day before logging. I own product strategy, systems design, and QA while directing a multi-agent workflow that builds the prototype.</p></div><div class="hero"><span class="im"><img src="probe/img/log.webp" alt="Logbook with meals in a grid"></span><span class="im"><img src="probe/img/home.webp" alt="Home, with four scores shown as columns"></span><span class="im"><img src="probe/img/heart.webp" alt="Heart and Metabolism score page, with a glass ribbon filled to 65"></span></div></div>
 <dl class="details"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Timeline</dt><dd>Dec 2026 – present</dd></div><div><dt>Tools</dt><dd>Figma, Claude, Codex, ChatGPT, Gemini Deep Research</dd></div></dl>
 <div class="split three snap"><div>
 <h3>Scope</h3>
 <p>0-to-1 iOS concept &amp; working prototype (in progress)</p></div><div>
-<h3>Core challenge</h3>
+<h3>Challenge</h3>
 <p>Translating uncertain nutrition science into scannable daily scores without false precision or fearmongering</p></div><div>
-<h3>Differentiator</h3>
+<h3>Approach</h3>
 <p>Solo product &amp; design direction using a gated multi-agent engineering workflow</p></div></div></div>
 <section id="research">
 <h2>What research changed in my brief</h2>
@@ -239,39 +240,29 @@ section>p.back{border:2px solid var(--acc);border-top:0;margin:4px 12% 0;padding
 <p>Before designing the scoring model, I used Gemini Deep Research to run structured literature and competitive reviews across human trials, nutrient reference values, food-rating apps, and risk-communication research. Three core assumptions from the original brief failed under scrutiny:</p>
 <table class="grid"><thead><tr><th scope="col"><p>My brief said</p></th><th scope="col"><p>What I found</p></th><th scope="col"><p>What I changed</p></th></tr></thead><tbody>
 <tr><td><p>Ring scores are “the sum of the scores of each of the foods the user has eaten.”</p></td><td><p>Three servings of one food could fill a ring and hide every other gap.</p></td><td><p>Each nutrient has a limit on how many points it can add.</p></td></tr>
-<tr><td><p>Score “lesser-known compounds such as prebiotics, antioxidants, lipids, polyphenols.”</p></td><td><p>Of 12 nutrients and compounds audited, six had no official daily amount to score against.</p></td><td><p>Compounds appear with their amounts and studies, but don’t add points.</p></td></tr>
+<tr><td><p>Score “lesser-known compounds such as prebiotics, antioxidants, lipids, polyphenols.”</p></td><td><p>Of 12 nutrients and compounds audited, six had no official daily amount to score against.</p></td><td><p>Studied compounds can add up to 10 points, and each stops counting at the amount tested in research.</p></td></tr>
 <tr><td><p>Include “a ring for ingredient safety.”</p></td><td><p>Labels rarely list how much of an additive a food contains, so a number would imply false precision.</p></td><td><p>Ingredient Review lists findings without a score.</p></td></tr></tbody></table>
 <h3 class="sub3">Six categories became four</h3>
 <p>I evaluated each proposed category against three criteria: strength of human-trial evidence, conceptual overlap, and whether the label implied claims a food log cannot support.</p>
-<ol class="map">
-<li class=""><div><h4>Gut Health</h4><p>Food records can’t diagnose gut health.</p></div><p class="to">Digestive Function</p></li>
-<li class=""><div><h4>Heart &amp; Metabolism</h4><p>Strongest evidence from human trials.</p></div><p class="to">Heart &amp; Metabolism</p></li>
-<li class="join"><div><h4>Inflammation &amp; Defense</h4><p>“Anti-inflammatory” overstates the evidence.</p></div><p class="to">Immune &amp; Cellular Defense</p></li>
-<li class="joined"><div><h4>Cellular Repair</h4><p>Too vague, and its nutrients were counted elsewhere.</p></div></li>
-<li class=""><div><h4>Brain &amp; Energy</h4><p>Two unrelated ideas. Trials didn’t support a daily brain score.</p></div><p class="to">Cellular Energy</p></li>
-<li class="gone"><div><h4>Eyes &amp; Skin</h4><p>Best evidence came from supplements for people with eye disease.</p></div><p class="to">Removed</p></li></ol>
+<div class="merge"><ul><li>Gut Health</li><li>Heart &amp; Metabolism</li><li>Inflammation &amp; Defense</li><li>Cellular Repair</li><li>Brain &amp; Energy</li><li>Eyes &amp; Skin</li></ul><span aria-hidden="true">→</span><ul class="now"><li>Digestive Function</li><li>Heart &amp; Metabolism</li><li>Immune &amp; Cellular Defense</li><li>Cellular Energy</li></ul></div>
 </section>
 <section id="decisions">
 <h2>Three decisions that shaped Probe</h2>
 <div class="decision"><p class="tag">Decision 1</p>
 <h3 class="big">Compare four scores at a glance</h3>
-<p>Someone choosing dinner should see which score is lowest without reading every number. I explored 17 interactive versions of Home to get there.</p><div class="panel n4">
+<p>Home should answer one question right away: what does my day still need? I tried 17 interactive versions before one made the answer obvious.</p><div class="panel n4">
 <figure><span class="im"><img src="probe/img/home-rings.webp" alt="First mock-up of Home: four score rings and a gold Ingredient Review ring on a dark blue sky"></span><figcaption><b>First mock-up</b>Four separate rings to compare.</figcaption></figure>
 <figure><span class="im"><img src="probe/img/home-colored.webp" alt="Mock-up with four colored rings around the lowest score"></span><figcaption><b>Colored rings</b>Arcs of different sizes are hard to compare.</figcaption></figure>
 <figure><span class="im"><img src="probe/img/home-dial.webp" alt="Mock-up with one large dial and four small numbers"></span><figcaption><b>Single dial</b>One score dominates the other three.</figcaption></figure>
 <figure class=pick><span class="im"><img src="probe/img/home.webp" alt="Current Home with four columns filled to different heights"></span><figcaption><b>Columns, final choice</b>The shortest column stands out.</figcaption></figure></div>
 <div class="record"><div><h4>First version</h4><p>Four rings. Claude then recommended a single dial because it was more memorable.</p></div><div><h4>My decision</h4><p>Four columns on a shared baseline, so all four scores can be compared side by side.</p></div><div><h4>Accepted cost</h4><p>Narrow columns only fit one-word labels until they’re selected. I haven’t tested them, and “Energy” could be misread as alertness.</p></div></div>
-<div class="types two">
-<figure><img src="probe/img/labels-digestive.webp" alt="Four columns with Digestive Function selected and Heart, Immune and Energy shortened"><figcaption><b>Digestive selected</b>The other three names are shortened.</figcaption></figure>
-<figure><img src="probe/img/labels-energy.webp" alt="The same columns with Cellular Energy selected and its full name showing"><figcaption><b>Energy selected</b>The full name appears.</figcaption></figure></div></div>
+</div>
 <div class="decision"><p class="tag">Decision 2</p>
-<h3 class="big">Show how every score was calculated</h3>
-<p>Each score opens to its own page, so people can check a number instead of taking it on trust.</p>
-<div class="anno"><div class="panel n2">
-<figure><span class="shot"><span class="im"><img src="probe/img/heart.webp" alt="Heart and Metabolism page with a score of 63, three nutrients and five contributing foods"></span><i class="pin" style="top:24.7%" aria-hidden="true">1</i><i class="pin" style="top:50%" aria-hidden="true">2</i><i class="pin" style="top:73%" aria-hidden="true">3</i></span><figcaption><b>Score page</b></figcaption></figure>
-<figure><span class="shot"><span class="im"><img src="probe/img/related.webp" alt="Related compounds on the same page, with amounts such as 70+ mg and Not known"></span><i class="pin" style="top:25.2%" aria-hidden="true">4</i><i class="pin" style="top:41.8%" aria-hidden="true">5</i></span><figcaption><b>Further down the page</b></figcaption></figure></div>
-<ol class="notes"><li><b>Limits</b>Each nutrient fills only its own segment, so extra fiber can’t hide low potassium.</li><li><b>Daily amounts</b>Every bar shows what was logged and what it’s measured against.</li><li><b>Contributing foods</b>Lentils at lunch added 27 of the 63 points.</li><li><b>Not scored</b>Compounds without a daily amount are listed, not counted.</li><li><b>Unknowns</b>“70+ mg” means some foods have no reported amount.</li></ol></div>
-<div class="record"><div><h4>First version</h4><p>Lesser-known compounds earned points alongside vitamins and minerals.</p></div><div><h4>My decision</h4><p>Only nutrients with an official daily amount earn points. Compounds appear beside the score.</p></div><div><h4>Accepted cost</h4><p>Digestive Function depends on fiber alone for now, which makes it a simpler score than I planned.</p></div></div></div>
+<h3 class="big">Let people trace every score to its source</h3>
+<p>Each score opens in layers, from one number to the study behind a single compound. People can stop at the number or keep going until they know why it’s there.</p>
+<div class="anno"><div class="panel n1"><figure><span class="im"><video controls src="probe/video/flow.mp4" poster="probe/img/home.webp" width="590" height="1278" muted loop playsinline preload="metadata" role="img" aria-label="Opening Heart and Metabolism from Home, then its score page, everything in the score, anthocyanins and a blueberry study"></video></span></figure></div>
+<ol class="notes"><li><b>Pick a score</b>A column widens to show its full name.</li><li><b>See what’s behind it</b>A line inside the ribbon runs as far as the score. The biggest contributors come first.</li><li><b>See everything</b>Nutrients are compared with a daily amount, compounds with the amount a study tested.</li><li><b>Open a compound</b>Anthocyanins show how much was in the day’s food, what they do and where to find them.</li><li><b>Read the study</b>Who took part, what it found and what it can’t tell you.</li></ol></div>
+<div class="record"><div><h4>First version</h4><p>My brief scored every compound. The research advised scoring none without an official daily amount.</p></div><div><h4>My decision</h4><p>Nutrients set the score. Studied compounds can add up to 10 points, and each stops counting at the amount tested.</p></div><div><h4>Accepted cost</h4><p>The 10-point limit is a design choice, not a scientific standard, so it needs expert review.</p></div></div></div>
 <div class="decision"><p class="tag">Decision 3</p>
 <h3 class="big">Describe ingredients without grading them</h3>
 <div class="beside"><div>
@@ -283,25 +274,24 @@ section>p.back{border:2px solid var(--acc);border-top:0;margin:4px 12% 0;padding
 </section>
 <section id="daily">
 <h2>Supporting the daily routine</h2>
-<p>In my first Logbook layout, breakfast pushed dinner off the screen. The grid keeps all four meals visible, at the cost of one extra tap to see the foods inside.</p><div class="panel n4">
+<p>In my first Logbook layout, breakfast pushed dinner off the screen. The grid keeps all four meals and their foods visible, and a meal opens in place when someone wants the portions.</p><div class="panel n4">
 <figure><span class="im"><img src="probe/img/log-stack.webp" alt="Logbook layout with stacked meal cards, where breakfast and lunch fill the screen"></span><figcaption><b>Stacked cards</b>Two meals fill the screen.</figcaption></figure>
 <figure><span class="im"><img src="probe/img/log-timeline.webp" alt="Logbook layout with meals along a vertical timeline"></span><figcaption><b>Timeline</b>Dinner still needs a scroll.</figcaption></figure>
-<figure class=pick><span class="im"><img src="probe/img/log.webp" alt="Current Logbook with four meals in a grid and water below"></span><figcaption><b>Grid, final choice</b>Every meal fits.</figcaption></figure>
-<figure><span class="im"><img src="probe/img/lunch.webp" alt="Lunch card expanded to show lentils, kale, olive oil and turkey"></span><figcaption><b>Meal expanded</b>A card opens in place.</figcaption></figure></div>
+<figure class=pick><span class="im"><img src="probe/img/log.webp" alt="Current Logbook with four meals in a grid, each naming its foods, and water below"></span><figcaption><b>Grid, final choice</b>Every meal fits.</figcaption></figure>
+<figure><span class="im"><video controls src="probe/video/meals.mp4" poster="probe/img/log.webp" width="590" height="1278" muted loop playsinline preload="metadata" role="img" aria-label="Lunch and then breakfast expanding in place to show each food and portion"></video></span><figcaption><b>Opening a meal</b>The other meals shrink, not disappear.</figcaption></figure></div>
 <p class="small">I compared these layouts in an earlier visual style. The first two are redrawn here in the current one.</p>
-<p>Plan ranks foods by how much of the day’s remaining gaps a typical serving would fill. An earlier version recommended the same foods to two people with different gaps. The glossary explains 58 nutrients and compounds, grouped by function.</p><div class="panel n4">
-<figure><span class="im"><img src="probe/img/plan.webp" alt="Plan with the remaining vitamin D, vitamin A and choline for the day"></span><figcaption><b>Today’s gaps</b>The three largest come first.</figcaption></figure>
+<p>In Plan, the four scores work as filters. Choosing Heart &amp; Metabolism narrows the page to its nutrients, then ranks foods by how much of the remaining gaps a typical serving would fill.</p><div class="panel n3">
+<figure><span class="im"><img src="probe/img/plan.webp" alt="Plan with Heart and Metabolism selected, showing fiber, potassium and magnesium left for the day"></span><figcaption><b>Filter by score</b>Gaps, foods and recipes all follow the choice.</figcaption></figure>
 <figure><span class="im"><img src="probe/img/portion.webp" alt="One cup of blueberries on a portion ruler, with projected scores"></span><figcaption><b>Portion preview</b>See the effect before logging.</figcaption></figure>
-<figure><span class="im"><img src="probe/img/glossary.webp" alt="Glossary with filters for each score, showing fiber, inulin, proanthocyanidins and lignans under Digestive Function"></span><figcaption><b>Glossary</b>Filters match the four scores.</figcaption></figure>
-<figure><span class="im"><img src="probe/img/study.webp" alt="Study page with the headings What they did, What they found and What it can’t tell you"></span><figcaption><b>Study summary</b>Each one states its limits.</figcaption></figure></div>
+<figure><span class="im"><img src="probe/img/glossary.webp" alt="Glossary with filters for each score, showing fiber, inulin, proanthocyanidins and lignans under Digestive Function"></span><figcaption><b>Glossary</b>58 nutrients and compounds, grouped by function.</figcaption></figure></div>
 </section>
 <section id="system">
 <h2>Typography and color</h2>
 <p>My brief asked for black with orange accents. After comparing palettes on the same Home layout, I chose Midnight because high figure-ground contrast kept the column heights legible at a glance.</p>
 <div class="visual"><div class="panel n3">
-<figure><span class="im"><img src="probe/img/blush.webp" alt="Home in Blush, with pale pink backgrounds and coral columns"></span><figcaption><b>Blush</b>Less contrast in the columns.</figcaption></figure>
-<figure><span class="im"><img src="probe/img/sky.webp" alt="Home in Sky, with pale blue backgrounds and columns"></span><figcaption><b>Sky</b>Columns blend into the background.</figcaption></figure>
-<figure class=pick><span class="im"><img src="probe/img/home.webp" alt="Home in Midnight, with dark blue backgrounds and bright blue columns"></span><figcaption><b>Midnight, final choice</b>The columns stand out first.</figcaption></figure></div>
+<figure><span class="im"><img src="probe/img/white-blush.webp" alt="Home on white, with blush columns and bars"></span><figcaption><b>White and blush</b>Soft, but the columns recede.</figcaption></figure>
+<figure><span class="im"><img src="probe/img/white-colors.webp" alt="Home on white, with a green, coral, blue and yellow column"></span><figcaption><b>One color per score</b>Color competes with height.</figcaption></figure>
+<figure class=pick><span class="im"><img src="probe/img/home.webp" alt="Home in Midnight, with dark blue backgrounds and bright blue columns"></span><figcaption><b>Midnight, final choice</b>Height is the only signal.</figcaption></figure></div>
 <div class="types one">
 <figure><img src="probe/img/type-instrument.webp" alt="Digestive Function heading and score with the heading in Instrument Serif"><figcaption>Instrument Serif</figcaption></figure>
 <figure><img src="probe/img/type-outfit.webp" alt="Digestive Function heading and score with the heading in Outfit"><figcaption>Outfit</figcaption></figure>
@@ -313,14 +303,27 @@ section>p.back{border:2px solid var(--acc);border-top:0;margin:4px 12% 0;padding
 <p>To build a working iOS prototype as a solo designer without an engineering background, I architected a gated multi-agent workflow. An orchestrator agent translates my product decisions into scoped specs for build and QA agents, pausing at four human-approval gates.</p>
 <ol class="gates"><li><div><h3>Vision</h3><p>Agents turn my brief into a product vision.</p></div><div class="me"><h4>I approve</h4><p>What Probe is for and what it won’t claim</p></div></li><li><div><h3>Features</h3><p>The orchestrator presents options, trade-offs and a recommendation.</p></div><div class="me"><h4>I decide</h4><p>Which option to build</p></div></li><li><div><h3>Mock-ups</h3><p>Agents draw interactive versions of each screen.</p></div><div class="me"><h4>I compare</h4><p>And pin comments on the screen</p></div></li><li><div><h3>Build</h3><p>Agents write and test the code. High-risk work gets an independent review.</p></div><div class="me"><h4>I try it</h4><p>And approve or reopen the work</p></div></li></ol>
 <p class="back">My comments become the next brief, and the cycle repeats.</p>
+<h3 class="sub3">What each step looked like</h3>
+<table class="grid steps"><thead><tr><th scope="col"><p>Step</p></th><th scope="col"><p>What AI did</p></th><th scope="col"><p>What I did</p></th></tr></thead><tbody>
+<tr><td><p><b>Brief</b></p></td><td><p>Compared my notes with my first prototype and listed what was missing or unclear.</p></td><td><p>Wrote the brief: who it’s for, how scores should work, what each screen does and how it should feel.</p></td></tr>
+<tr><td><p><b>Research</b></p></td><td><p>Turned the brief into research questions. Gemini Deep Research answered them in sourced reports.</p></td><td><p>Decided what the findings changed, including the move from six categories to four.</p></td></tr>
+<tr><td><p><b>Product decisions</b></p></td><td><p>Asked questions in 11 rounds, from logging to allergies to pricing. Each came with options and a recommended default.</p></td><td><p>Answered each question, then approved the full vision before the app was built.</p></td></tr>
+<tr><td><p><b>Mock-ups</b></p></td><td><p>A separate design agent, working only from the approved vision, drew 47 clickable demo screens and 17 versions of Home.</p></td><td><p>Compared them side by side in a private design viewer, pinned comments and chose the direction.</p></td></tr>
+<tr><td><p><b>Build</b></p></td><td><p>The orchestrator split the app into more than 100 small tasks. Each one listed what could change, what couldn’t and how to prove it worked.</p></td><td><p>Answered open questions and reopened work that looked finished but wasn’t.</p></td></tr>
+<tr><td><p><b>Testing</b></p></td><td><p>Ran 347 automated checks and walked through each screen in a browser at two widths and with enlarged text.</p></td><td><p>Used the app and commented on what tests can’t catch, like unclear labels or controls that took up too much room.</p></td></tr></tbody></table>
+<h3 class="sub3">Rules every agent follows</h3>
+<ul class="rules"><li>Stop and ask when a task is unclear.</li><li>Never weaken a test to make it pass.</li><li>Stay inside the task’s list of allowed changes.</li><li>Report what was checked separately from what was assumed.</li><li>Explain everything to me in plain language.</li></ul>
+<h3 class="sub3">From my direction to an agent’s task</h3>
+<p>The research advised against scoring compounds that have no official daily amount, so an agent left them out. I disagreed with leaving them at zero and gave a new direction.</p>
+<div class="brief"><div><p class="tag">My direction</p><p>“Allow them to contribute but cap their contributions based on the amount tested in studies.”</p></div>
+<div><p class="tag">The agent’s task</p><p>“Each compound counts up to an amount that made a difference in a study, then stops.”</p><p>“All compounds together add at most 10 points. Only covering every nutrient reaches 100.”</p><p>“An amount nobody has listed adds nothing and never lowers a score.”</p></div></div>
+<p class="result"><b>Result</b> Heart &amp; Metabolism went from 63 to 65 on the sample day. Tests confirm that no amount of a compound can finish a score.</p>
 <h3 class="sub3">How my feedback changed a screen</h3>
-<div class="change"><figure><img src="probe/img/wording-before.webp" alt="Early score page. A note says only fiber is included and it cannot describe digestion as a whole. A heading says What counted."><figcaption><b>Agent’s version</b></figcaption></figure>
-<div class="said"><h4>My pinned comments</h4><p>“‘what counted’ sounds too childish and casual”</p><p>“what would be in place of this text in the real app?”</p></div>
-<figure><img src="probe/img/wording-after.webp" alt="Revised score page. The note says 21 of 28 grams logged, 7 grams to reach the daily reference. The heading says Nutrient contributions."><figcaption><b>Next version</b></figcaption></figure></div>
-<h3 class="sub3">From my brief to an agent’s task</h3>
-<div class="brief"><div><p class="tag">My brief</p><p>“Plan identifies that day’s biggest gaps in the rings/micronutrients and shows foods that fill those gaps.”</p></div>
-<div><p class="tag">Agent brief and guardrails</p><p>“Show what a day is missing, let foods be tried without logging them, and rank foods by how much of the open gaps they fill. No recipes, shopping list, medical advice or change to scores.”</p><p>“An amount that is only a lower bound is never called missing.”</p></div></div>
-<div class="split"><div>
+<div class="change"><figure><img src="probe/img/change-before.webp" alt="Earlier score page with a score of 63 above three separate bars and a list of three nutrients"><figcaption><b>Agent’s version</b></figcaption></figure>
+<div class="said"><h4>My comments</h4><p>“Bring back the ribbon and have a line inside it that fills based on the score amount.”</p><p>“Are there really only a few nutrients that contribute per section? If there are more, add in a see all button.”</p></div>
+<figure><img src="probe/img/change-after.webp" alt="Revised score page with a glass ribbon filled to 65, four contributors and a See all 9 button"><figcaption><b>Next version</b></figcaption></figure></div>
+<h3 class="sub3">What went wrong</h3>
+<div class="split first"><div>
 <h3>Passed UI, failed data coverage</h3>
 <p>Agents marked search complete based on working interface states, despite relying on a small sample dataset. I rejected the sign-off and supplied two USDA datasets to replace the stubbed catalog.</p></div><div>
 <h3>Unassigned ownership caused duplicate work</h3>
