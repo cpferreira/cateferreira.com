@@ -1,0 +1,204 @@
+<style>
+
+
+
+:host{color-scheme:light;--paper:#fff;--acc:#1f51b5;--hero:#1f51b5;--ink:#15141a;--soft:#5b5862;--blue:#1f51b5;--m:clamp(20px,4vw,64px);--gap:clamp(52px,5.8vw,88px)}
+*{box-sizing:border-box;min-width:0}
+.case{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;}
+img{display:block;width:100%;height:auto}a{color:inherit}p{margin:0;max-width:42em;text-wrap:pretty}
+h1,h2,h3{margin:0;font-family:Head,Figtree,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+h1{font-size:clamp(46px,6.4vw,88px);line-height:1}h2{font-size:clamp(28px,2.7vw,40px)}h3{font-size:20px;letter-spacing:-.015em;line-height:1.25}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:6px var(--m);background:var(--paper);border-bottom:2px solid var(--ink);font-weight:600}
+button,.btn{font:600 16px/1.3 Figtree,sans-serif;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:0;min-height:44px;padding:8px 16px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}button:hover,.btn:hover{background:var(--ink);color:var(--paper)}
+#menu{display:none}
+.wrap{display:grid;grid-template-columns:168px minmax(0,1080px);gap:clamp(40px,5vw,96px);justify-content:center;padding:0 var(--m)}
+aside{position:sticky;z-index:1;top:62px;align-self:start;max-height:calc(100vh - 62px);overflow:auto;padding:clamp(40px,5vw,72px) 0 24px;scrollbar-width:none}
+aside nav{position:relative}aside a{display:block;padding:7px 0 7px 16px;color:var(--soft);text-decoration:none;line-height:1.3;font-size:16px;border-left:2px solid #15141a26;transition:color .25s}aside a:hover{color:var(--ink)}aside a[aria-current]{color:var(--acc);font-weight:600}
+aside nav i{position:absolute;left:-1px;top:0;width:4px;height:35px;background:var(--acc);transition:transform .4s cubic-bezier(.2,.7,.2,1),height .4s}
+main{padding:clamp(40px,5vw,72px) 0 var(--gap)}
+section{margin-top:var(--gap);border-top:1px solid #c9c6bf;padding-top:var(--gap);position:relative;scroll-margin-top:-16px}section::before{content:'';position:absolute;top:-2px;left:0;width:56px;height:3px;background:var(--acc)}section>h2+p,section>p+p{margin-top:16px}
+.sub{font:400 clamp(24px,2.3vw,33px)/1.2 Sub,Georgia,serif;color:var(--soft);margin:12px 0 0}
+.intro{font-size:clamp(18px,1.5vw,21px);line-height:1.6;margin-top:clamp(24px,2.6vw,38px);max-width:38em}
+mark{color:inherit;background:none}
+dl{margin:clamp(26px,3vw,40px) 0 0}dt{color:var(--soft);font-size:15px}dd{margin:0;font-weight:600}.meta{border:2px solid var(--ink);max-width:46rem}.meta div{display:grid;grid-template-columns:clamp(6.2rem,22%,10rem) minmax(0,1fr)}.meta div+div{border-top:2px solid var(--ink)}.meta dt,.meta dd{padding:12px clamp(12px,1.6vw,20px);line-height:1.45}.meta dt{border-right:2px solid var(--ink);line-height:1.65}
+.go{margin-top:28px}
+/* panels hold the screens: three across, or two by two when there are four */
+.panel{margin-top:clamp(28px,3vw,44px);display:grid;grid-template-columns:repeat(3,minmax(0,256px));justify-content:start;gap:clamp(28px,3.6vw,48px) clamp(14px,3.2vw,48px)}.panel.n4,.panel.n2{grid-template-columns:repeat(2,minmax(0,256px))}
+
+figure{margin:0}
+.panel .im{display:block;position:relative;aspect-ratio:393/852;overflow:hidden;border:2px solid var(--ink);border-radius:clamp(16px,2vw,26px);background:#fff}.panel .im video{display:block;width:100%;height:100%;object-fit:cover;object-position:top}.panel .im img{height:100%;object-fit:cover;object-position:top}
+.im.sheet{background:#7d726c!important}.im.sheet::before{content:"";position:absolute;inset:-6px;background:linear-gradient(#2a211db3,#2a211db3),var(--under) top/cover;filter:blur(2px)}.panel .im.sheet img{position:absolute;inset:auto 0 0;height:auto;border-radius:16px 16px 0 0}
+figcaption{margin-top:14px;font-size:15px;line-height:1.4}figcaption b{display:block;font-size:16px}
+
+.hero{background:var(--hero);border:2px solid var(--ink);margin-top:clamp(36px,4vw,60px);height:clamp(300px,46vw,600px);overflow:hidden;display:flex;justify-content:center;gap:clamp(12px,3vw,44px);padding:0 clamp(12px,3vw,40px)}.hero .im{flex:0 1 292px;border:2px solid var(--ink);border-radius:clamp(14px,2.2vw,30px);overflow:hidden;align-self:flex-start;margin-top:clamp(56px,8vw,110px)}.hero .im:nth-child(2){margin-top:clamp(26px,3.6vw,48px)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px clamp(24px,3.4vw,52px);margin-top:clamp(28px,3vw,44px)}.cols h3{margin-bottom:6px}.cols>div{border-top:2px solid var(--acc);padding-top:16px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,3.4vw,52px);margin:clamp(36px,4vw,56px) 0 0}.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.nums dt{font-size:16px;line-height:1.35;margin-top:6px}.nums dd{font:700 clamp(44px,5vw,72px)/1 Head,Figtree,sans-serif;letter-spacing:-.04em;color:var(--acc)}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(14px,2vw,26px);margin-top:clamp(28px,3vw,44px)}.types img{border:2px solid var(--ink)}.types .last img{outline:4px solid var(--acc)}.types figcaption{margin-top:12px}
+.sw{display:grid;grid-template-columns:3fr 2fr 2fr 1fr 1fr 1fr;border:2px solid var(--ink);margin-top:36px}.sw div{min-height:110px;padding:12px;display:flex;align-items:end;font-size:15px;font-weight:600;line-height:1.25}
+.ai-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px clamp(24px,3.4vw,52px);margin-top:clamp(30px,3.5vw,50px);padding-top:20px;border-top:1px solid #c9c6bf}
+.ai-story h3{border-top:2px solid var(--acc);margin-top:-21px;padding-top:19px}
+.ai-story p+p{margin-top:14px}
+.need{border:2px dashed var(--blue);color:var(--blue);padding:12px 16px;font-size:15px;line-height:1.45;margin-top:28px}.need b{display:block}.off .need,.off .tl{display:none}
+[hidden]{display:none!important}.st{margin-left:auto;font-size:15px;font-weight:500;color:var(--soft)}.top .ed{display:none}aside .ed{margin:14px 0 0}aside #notes2{margin-top:10px}.gone{display:none}
+.editing .gone{display:block;min-height:1.6em}.editing [contenteditable]{cursor:text;outline:2px dashed transparent;outline-offset:5px}.editing [contenteditable]:hover,.editing .gone{outline-color:var(--soft)}.editing [contenteditable]:focus{outline:2px solid var(--blue)}.editing .hi,.editing main *{animation:none!important}
+@media(min-width:1000px){.top .ed{display:inline-flex}aside .ed{display:none}}
+.pts{margin:18px 0 0;padding:0 0 0 1.5em;max-width:44rem}.pts li{margin-top:10px;padding-left:.3em}.pts li::marker{font-weight:600;color:var(--acc)}.pts+p{margin-top:18px}
+.go{margin:0;max-width:none!important}.end .go{margin-top:clamp(36px,4vw,56px)}.end .go .btn{border-top:2px solid var(--ink)}.go .btn{display:flex;justify-content:space-between;border-top:0;padding:16px clamp(16px,2vw,28px);font-size:18px}.go .btn::after{content:'→';color:var(--acc)}.go .btn:hover::after{color:inherit}
+.hero .need{background:var(--paper);align-self:center;margin:0;max-width:30em}
+.end h2+p{margin-top:16px}.end .btn{margin-top:26px}.small{font-size:15px;color:var(--soft);margin-top:18px}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+.panel figure,.cols>div,.types figure,.nums div{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 45%}@keyframes up{from{opacity:.3;transform:translateY(28px)}}
+.hero .im{animation:lift linear both;animation-timeline:scroll();animation-range:0 90vh}.hero .im:nth-child(2){animation-name:lift2}@keyframes lift{to{transform:translateY(-34px)}}@keyframes lift2{to{transform:translateY(-12px)}}
+mark{animation:ink .9s .35s cubic-bezier(.2,.7,.2,1) both}@keyframes ink{from{background-size:0 42%}}}}
+@media(max-width:999px){.wrap{display:block}#menu{display:inline-flex}#menu::after{content:"";width:8px;height:8px;margin:-4px 0 0 10px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}.top #notes{display:none}
+aside{display:none;position:fixed;z-index:4;top:60px;left:0;right:0;max-height:calc(100vh - 60px);background:var(--paper);border-bottom:2px solid var(--ink);padding:12px var(--m) 18px}.open aside{display:block}aside nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 20px}aside nav i{display:none}aside a{border:0;padding:11px 0;min-height:44px}}
+@media(min-width:1000px){aside #notes2{display:none}}aside #notes2{margin-top:10px}
+@media(max-width:699px){.cols{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:minmax(0,1fr);gap:16px}.nums div{display:grid;grid-template-columns:7rem minmax(0,1fr);align-items:center}.nums dd{grid-area:1/1;font-size:46px}.nums dt{grid-area:1/2;margin:0}
+.panel{justify-content:center;gap:24px 10px}.panel .im{border-radius:14px}.panel.n4 .im{border-radius:20px}.panel.n3 figcaption{font-size:13px;line-height:1.35;margin-top:10px}.panel.n3 figcaption b{font-size:14px}
+.types{gap:20px 10px}.types figcaption{font-size:13px;line-height:1.35}.sw{grid-template-columns:repeat(3,minmax(0,1fr))}.sw div{min-height:88px}
+.ai-story{grid-template-columns:minmax(0,1fr)}
+.hero,.go{margin-inline:calc(var(--m)*-1);border-inline:0}.go .btn{border-inline:0;padding-inline:var(--m)}}
+:host{--hero:#a9c4f5}
+
+    .top a{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+    .top a:hover{text-decoration:underline}
+    .top a::before{content:'←';font-size:24px;color:var(--acc)}
+    .top a,.top button{font-size:clamp(14px,4vw,17px)}
+  </style><div class="case"><div class="top">
+    <a href="#back"><span></span></a>
+    <button id="menu" type="button" aria-expanded="false">Contents</button>
+  </div><div class="wrap">
+<aside><nav aria-label="Contents"><i aria-hidden="true"></i><a href="#overview">Overview</a><a href="#challenge">Challenge</a><a href="#research">Research</a><a href="#process">Process</a><a href="#home">Scores</a><a href="#logging">Logging</a><a href="#planning">Planning</a><a href="#review">Ingredients</a><a href="#visual">Visual system</a><a href="#ai">AI workflow</a><a href="#next">Next steps</a></nav></aside>
+
+<main><div id="overview">
+<h1>Probe</h1>
+<p class="sub">A food journal that looks beyond calories</p>
+<p class="intro">I designed Probe around two questions a calorie count couldn’t answer. <mark>What did my lunch contribute, and what could I eat for dinner?</mark> As the sole product designer, I defined the scope, sketched the core flows and directed AI agents to build a working prototype.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Product designer (solo)</dd></div><div><dt>Timeline</dt><dd>December 2026 to present</dd></div><div><dt>Scope</dt><dd>Product vision, interaction design, visual design, AI workflow design</dd></div><div><dt>Tools</dt><dd>ChatGPT, Claude, Codex, Gemini Deep Research</dd></div></dl>
+<p class="small">Work in progress. The design studies and prototype screens use sample data.</p>
+<div class="hero"><span class="im"><img src="probe/img/log.webp" alt="Logbook with meals in a grid"></span><span class="im"><img src="probe/img/home.webp" alt="Home, with four scores shown as columns"></span><span class="im"><img src="probe/img/plan.webp" alt="Plan, listing what the day is missing"></span></div></div>
+
+<section id="challenge">
+<h2>Challenge</h2>
+<p>A score of 90 out of 100 can look like a health assessment. I wanted people to understand what the number measured, which foods contributed and where the data was incomplete. The challenge was deciding how much to show on Home and what to reveal on tap.</p></section>
+
+<section id="research">
+<h2>Challenging the assumptions behind the scores</h2>
+<p>I used AI to turn my design notes into research briefs for Gemini Deep Research. I asked which categories overlapped, how to weight individual nutrients and what conclusions the evidence supported. The ten reports informed three design decisions.</p>
+<div class="cols"><div>
+<h3>Four categories</h3>
+<p>Several categories overlapped, so I narrowed the model to four areas covering digestion, heart and metabolic health, immune function and cellular energy.</p></div><div>
+<h3>Contribution limits</h3>
+<p>In the first model, three servings of the same food could bring a score to 100. I capped each nutrient’s contribution so an excess of one couldn’t compensate for a gap in another.</p></div><div>
+<h3>Provisional weights</h3>
+<p>The research didn’t establish how much weight to give each nutrient. I kept the weights provisional and added an explanation to each score breakdown.</p></div></div>
+
+</section>
+
+<section id="process">
+<h2>Comparing four scores at a glance</h2>
+<p>I explored 17 interactive variations of Home. Claude recommended the single dial for its distinctive shape. It gave one score visual priority, but I wanted someone choosing dinner to be able to compare all four.</p>
+<p>I chose columns because a shared baseline makes differences in height easier to see. I kept the dial as an option for the detail view, where the focus shifts to a single score.</p><div class="panel n4 ">
+<figure><span class="im"><img src="probe/img/r1.webp" alt="Early mock-up of Home with four separate gold rings on black"></span><figcaption><b>Separate rings</b>Each score has its own ring.</figcaption></figure>
+<figure><span class="im"><img src="probe/img/s1.webp" alt="Mock-up with four colored rings around the lowest score"></span><figcaption><b>Colored rings</b>The arcs were difficult to compare.</figcaption></figure>
+<figure><span class="im"><img src="probe/img/s4.webp" alt="Mock-up with one dial and four numbers"></span><figcaption><b>Single dial</b>One score dominates the layout.</figcaption></figure>
+<figure class=last><span class="im"><img src="probe/img/home.webp" alt="Working app Home with four columns"></span><figcaption><b>Columns</b>All four scores line up for comparison.</figcaption></figure></div>
+
+</section>
+
+<section id="home">
+<h2>How the score breakdown works</h2>
+<p>I used progressive disclosure to keep Home easy to scan. Tapping Digestive Function reveals the daily fiber target, the amount logged and each food’s contribution. In this example, lentils at lunch account for 51 of the 90 points.</p>
+<p>I also needed to distinguish missing data from zero. If the known amounts total 180 mg and one food has no reported value, Probe displays “180+ mg” to show that the total could be higher.</p><div class="panel n3 dark">
+<figure><span class="im"><img src="probe/img/breakdown.webp" alt="Digestive Function breakdown, with fiber at 25 of 28 grams and five contributing foods"></span><figcaption><b>Score breakdown</b>Each food’s share of the score.</figcaption></figure>
+<figure><span class="im"><img src="probe/img/compounds.webp" alt="Compounds list, with some amounts marked with a plus sign"></span><figcaption><b>Compounds</b>A plus sign marks incomplete data.</figcaption></figure>
+<figure><span class="im"><img src="probe/img/micros.webp" alt="Vitamins and minerals compared with daily amounts"></span><figcaption><b>Vitamins and minerals</b>Intake compared with daily targets.</figcaption></figure></div>
+</section>
+
+<section id="logging">
+<h2>Keeping the whole day in view</h2>
+<p>In the first Logbook layout, breakfast took up enough space to push dinner off screen. I compared stacked cards, a timeline and a grid. The grid kept all four meals and the daily totals visible at once.</p>
+<p>I made each meal card expand in place so people could review portions and return to the daily overview without navigating to a separate screen.</p><div class="panel n4 ">
+<figure><span class="im"><img src="probe/img/l1.webp" alt="Mock-up of the Logbook with stacked meal cards"></span><figcaption><b>Stacked cards</b>Dinner falls outside the initial view.</figcaption></figure>
+<figure><span class="im"><img src="probe/img/l3.webp" alt="Mock-up of the Logbook with meals in a grid"></span><figcaption><b>First grid</b>All four meals fit on screen.</figcaption></figure>
+<figure class=last><span class="im"><img src="probe/img/log.webp" alt="Working app Logbook with meals in a grid"></span><figcaption><b>Current grid</b>Daily totals sit above the meals.</figcaption></figure>
+<figure class=last><span class="im"><img src="probe/img/lunch.webp" alt="Lunch expanded to show lentils, kale, olive oil and turkey"></span><figcaption><b>Lunch expanded</b>Each food appears with its portion.</figcaption></figure></div>
+</section>
+
+<section id="planning">
+<h2>Previewing a meal before logging it</h2>
+<p>The first version of Plan suggested recipes. I wanted it to work for smaller decisions, too. What would a cup of blueberries add to my day?</p>
+<p>The portion selector updates the projected scores as the serving size changes. People can preview a food or recipe without saving it to their journal.</p><div class="panel n3 ">
+<figure><span class="im"><img src="probe/img/plan.webp" alt="Plan with vitamin D, vitamin A and choline listed as missing"></span><figcaption><b>What’s missing</b>Remaining amounts for each nutrient.</figcaption></figure>
+<figure><span class="im"><img src="probe/img/portion.webp" alt="Blueberries, one cup, with a portion ruler and updated scores"></span><figcaption><b>Portion ruler</b>Projected scores for one cup of blueberries.</figcaption></figure>
+<figure><span class="im"><img src="probe/img/recipe.webp" alt="Salmon, sweet potato and broccoli recipe with its effect on each score"></span><figcaption><b>Recipe</b>How one serving would change the scores.</figcaption></figure></div>
+</section>
+
+<section id="review">
+<h2>Showing uncertainty in Ingredient Review</h2>
+<p>The turkey in this sample lunch lists sodium nitrite, but the label doesn’t specify the amount per serving. A safety score would imply a level of certainty the label couldn’t support.</p>
+<p>I linked each finding to its food source and separated “No identified concern” from “Not reviewed yet.” I wanted people to see the difference between a completed review and a gap in the data.</p><div class="panel n3 dark">
+<figure><span class="im"><img src="probe/img/lunch.webp" alt="Lunch with prepackaged turkey in the list"></span><figcaption><b>Logged food</b>Lunch includes prepackaged turkey.</figcaption></figure>
+<figure><span class="im"><img src="probe/img/home.webp" alt="Home with a row that says Ingredient Review, 3 findings"></span><figcaption><b>Home</b>Home summarizes the review findings.</figcaption></figure>
+<figure><span class="im"><img src="probe/img/review.webp" alt="Ingredient Review with three findings: sodium nitrite, aspartame and carrageenan"></span><figcaption><b>Findings</b>Each finding links back to a food.</figcaption></figure></div>
+</section>
+
+<section id="visual">
+<h2>Visual system</h2>
+<p>I chose a midnight background and a single shade of blue so column height and score values define the visual hierarchy. I used Newsreader for headings, Outfit for numerals and Manrope for labels and body text.</p><div class="panel n4 plain">
+<figure><span class="im"><img src="probe/img/c1.webp" alt="Mock-up of Home in ink, ivory and honey"></span><figcaption><b>Champagne</b></figcaption></figure>
+<figure><span class="im"><img src="probe/img/c2.webp" alt="Mock-up of Home in evergreen and gold"></span><figcaption><b>Jade</b></figcaption></figure>
+<figure><span class="im"><img src="probe/img/c3.webp" alt="Mock-up of Home in oxblood and copper"></span><figcaption><b>Garnet</b></figcaption></figure>
+<figure class=last><span class="im"><img src="probe/img/home.webp" alt="Home in midnight blue"></span><figcaption><b>Midnight, selected</b></figcaption></figure></div>
+<div class="types">
+<figure><img src="probe/img/t1.webp" alt="Heading sample in Bodoni Moda"><figcaption>Bodoni Moda</figcaption></figure>
+<figure><img src="probe/img/t3.webp" alt="Heading sample in Playfair Display"><figcaption>Playfair Display</figcaption></figure>
+<figure class=last><img src="probe/img/t6.webp" alt="Heading sample in Newsreader"><figcaption><b>Newsreader, selected</b></figcaption></figure></div>
+</section>
+
+<section id="ai">
+<h2>Directing the AI workflow</h2>
+
+<p>I kept design exploration separate from implementation so work on food logging could continue while I explored layouts for Home.</p>
+
+<p>I started Probe in ChatGPT, built a reusable workflow in Claude and continued it in Codex. I reviewed prototypes and pinned comments in a private design viewer. One AI agent served as the orchestrator. It recorded my decisions and planned the work I’d approved.</p>
+<div class="ai-story">
+<h3>What I delegated</h3><div>
+
+<p>The orchestrator turned each decision into an implementation brief with a scope and acceptance criteria. Other agents wrote and tested the code. I required an independent code review for changes that could affect saved meals.</p>
+
+<p>I made the product decisions. For each open question, the orchestrator presented the options, trade-offs and a recommendation.</p>
+</div></div>
+<div class="ai-story">
+<h3>Personalizing recommendations</h3><div>
+
+<p>I asked the agents to compare my design notes with the first prototype. They found that Plan could identify different nutrient gaps for two people and still recommend the same foods.</p>
+
+<p>I changed how Plan ranks foods. Plan ranks each food by how much of the day’s nutrient gaps a typical serving would fill. Once a nutrient target is met, additional amounts don’t affect the ranking.</p>
+</div></div>
+<div class="ai-story">
+<h3>Preserving the original meal</h3><div>
+
+<p>If I scan a yogurt on Friday and its nutrition label has changed since Monday, I should be able to choose which version to use. Monday’s entry should stay exactly as I saved it.</p>
+
+<p>The agents simulated a barcode rescan in a browser and tested both label versions. A follow-up test caught a case where the app selected an older revision. The fix was to compare revision dates before product IDs. I still need to test the camera on an iPhone.</p>
+</div></div>
+<div class="ai-story">
+<h3>Recovering from overlapping work</h3><div>
+
+<p>Search worked with sample foods. To expand coverage, I supplied two USDA datasets. Two sessions started building the same catalog. I’d separated their workspaces to prevent overwrites, but I hadn’t assigned clear ownership.</p>
+
+<p>After I lost one chat, I asked Codex to compare the project history with the last handoff. It found eight updates missing from the summary. One version had more complete label data. The other had newer safeguards for saved meals.</p>
+
+<p>I kept both versions and asked Codex to compare serving sizes across the catalogs. All 152 portions we checked matched by weight, but eight names differed. Before combining the catalogs, I’ll verify that those portions still display correctly in saved meals.</p>
+</div></div>
+</section>
+
+<section id="next" class="end">
+<h2>What I’ll test next</h2>
+<p>I’ll start with an iPhone walkthrough using a blank journal and real packaged foods. I’ll check whether barcode scans return the right product and whether saved meals reopen offline.</p>
+<p>In usability sessions, I’ll ask participants to log lunch, explain a score and preview dinner. I’ll check whether they mistake a score for a health assessment, a missing value for zero or a preview for a saved meal.</p>
+<p>Before release, I’ll ask an independent nutrition expert to review the scoring model and ingredient findings.</p></section>
+</main></div>
+</div>
