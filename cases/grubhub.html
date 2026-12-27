@@ -62,7 +62,7 @@ aside{display:none;position:fixed;z-index:4;top:60px;left:0;right:0;max-height:c
 .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(25px,4vw,60px);margin-top:32px}.split>div{border-top:2px solid var(--acc);padding-top:17px}.split p{margin-top:9px}.note,.palette{margin-top:32px}.note{border-left:3px solid var(--acc);padding:5px 0 5px 20px}.note strong{display:block}
 .panel.n4{grid-template-columns:repeat(4,1fr);gap:20px}.panel.n3{grid-template-columns:repeat(3,minmax(0,285px))}.panel.n2{grid-template-columns:repeat(2,minmax(0,300px))}
 .panel figure{animation:none}.panel .im.capture img{width:104.4%;max-width:none;margin-left:-2.2%}
-.panel .im,.types img{cursor:zoom-in}.im[role=button]:hover,.types img:hover{outline:3px solid var(--acc);outline-offset:3px}
+.panel .im,.types img{cursor:zoom-in}
 .panel .im:has(video){cursor:auto}.panel video{background:#fff}.panel .im.sheet img{z-index:1}
 .tasks{margin:30px 0;max-width:960px}.tasks div{display:grid;grid-template-columns:1fr 1.25fr;gap:26px;padding:16px 0;border-bottom:1px solid #c9c6bf}.tasks div:first-child{border-bottom:2px solid var(--ink)}.tasks span:first-child{font-weight:600}
 dialog{border:0;padding:14px 18px 20px;width:min(94vw,650px);color:var(--ink);background:white;max-height:96dvh;overscroll-behavior:contain}dialog::backdrop{background:#15141adb}body:has(dialog[open]){overflow:hidden}.tools{display:flex;align-items:center;gap:10px;margin-bottom:12px}.tools button{padding:7px 13px;min-width:44px;justify-content:center}.tools #close{margin-left:auto}
@@ -104,8 +104,8 @@ main .im.update-label,#view .im.update-label{container-type:inline-size}
 main details{padding:0;overflow:hidden;border-radius:4px}main details summary:focus-visible{outline-offset:-4px}
 
 @media(min-width:1000px){aside a{padding-block:6px}}.lead .hero .im:last-child{left:50%;top:26%}
-.order-demo{display:grid;grid-template-columns:1fr minmax(245px,310px);gap:7%;margin-top:28px;max-width:905px}.order-demo p+p{margin-top:18px}.order-demo .panel{grid-template-columns:1fr;margin:0}.order-demo .panel .im{aspect-ratio:393/850}.order-demo .panel figure{flex-basis:100%}@media(max-width:740px){.order-demo{display:block}.order-demo .panel:not(#view){display:block;padding:0;width:min(100%,288px);margin:24px auto}}.top a span{display:inline;color:inherit}.top a{font-size:16px} </style><div class="case"><header class="top"><a href="#back">← <span></span></a><button id="menu" aria-expanded="false" aria-controls="index">Contents</button></header><div class="wrap">
-<aside id="index"><nav aria-label="Contents"><i aria-hidden="true" style="display:none"></i><a href="#overview">Overview</a><a href="#research">Research</a><a href="#nutrition">Nutrition</a><a href="#allergies">Allergens</a><a href="#payment">Payment</a><a href="#changes">Order changes</a><a href="#favorites">Favorites</a><a href="#hours">Restaurant hours</a><a href="#system">Visual system</a><a href="#ai">Prototyping and QA</a><a href="#evaluation">Evaluation</a></nav></aside>
+.order-demo{display:grid;grid-template-columns:1fr minmax(245px,310px);gap:7%;margin-top:28px;max-width:905px}.order-demo p+p{margin-top:18px}.order-demo .panel{grid-template-columns:1fr;margin:0}.order-demo .panel .im{aspect-ratio:393/850}.order-demo .panel figure{flex-basis:100%}@media(max-width:740px){.order-demo{display:block}.order-demo .panel:not(#view){display:block;padding:0;width:min(100%,288px);margin:24px auto}}.top a span{display:inline;color:inherit}.top a{font-size:16px} .why{margin-top:clamp(28px,3vw,40px)}.why p{margin-top:8px}.subhead+p{margin:0}</style><div class="case"><header class="top"><a href="#back">← <span></span></a><button id="menu" aria-expanded="false" aria-controls="index">Contents</button></header><div class="wrap">
+<aside id="index"><nav aria-label="Contents"><i aria-hidden="true" style="display:none"></i><a href="#overview">Overview</a><a href="#research">Research</a><a href="#nutrition">Nutrition and allergens</a><a href="#payment">Payment</a><a href="#changes">Order changes</a><a href="#supporting">Supporting improvements</a><a href="#system">Visual system</a><a href="#ai">Prototyping and QA</a><a href="#evaluation">Evaluation</a></nav></aside>
 <main><div id="overview"><div class="lead"><div class="copy"><div class="eyebrow">Independent student concept</div>
 <h1>Grubhub redesign</h1>
 <p class="sub">Campus ordering at WashU</p>
@@ -114,20 +114,22 @@ main details{padding:0;overflow:hidden;border-radius:4px}main details summary:fo
 <dl class="details"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Timeline</dt><dd>Nov – Dec 2026</dd></div><div><dt>Tools</dt><dd>Figma, Claude</dd></div></dl></div>
 <section id="research">
 <h2>Where students needed more control</h2>
-<p>Five students told me they wanted a clearer nutritional breakdown, and three had accidentally paid with the wrong card. I reviewed the original ordering flow to see where that information gets lost.</p><div class="panel n4 plain">
-<figure><span class="im"><img src="img/now-list.webp" alt="Current app: a long list of large restaurant cards"></span><figcaption><b>Favorites</b>A heart saves a restaurant, but Home has no list of favorites.</figcaption></figure>
+<p>Five students told me they wanted a clearer nutritional breakdown, and three had accidentally paid with the wrong card.</p>
+<p>I’ve seen the other problems firsthand. Friends have placed a second order or given their food away because they couldn’t edit an order, which wasted their time and money. After almost two years on campus, my peers and I still don’t know when everything closes, and it’s frustrating to go to order and find a restaurant closed. I’ve also had to scroll through the entire list just to find one place.</p>
+<p>I reviewed the original ordering flow to see where each problem starts.</p><div class="panel n4 plain">
+<figure><span class="im"><img src="img/now-list.webp" alt="Current app: a long list of large restaurant cards"></span><figcaption><b>Favorites</b>A heart saves a restaurant, but Home has no list of favorites, so students still scroll to find it.</figcaption></figure>
 <figure><span class="im"><img src="img/now-place.webp" alt="Current app: a restaurant page that says Open now"></span><figcaption><b>Hours</b>“Open now” leaves the closing time unclear.</figcaption></figure>
 <figure><span class="im"><img src="img/now-item.webp" alt="Current app: an item page with a required allergy question"></span><figcaption><b>Item details</b>Allergens appear in small gray text. Nutrition totals are hard to find.</figcaption></figure>
 <figure><span class="im"><img src="img/now-bag.webp" alt="Current app: the bag, with a total but no payment method"></span><figcaption><b>Payment</b>The bag shows the total without identifying the payment method.</figcaption></figure></div>
 </section>
 <section id="nutrition">
-<h2>Seeing how each choice changes a meal</h2>
-<p>I pinned calories, protein, carbs and fat above the options so students can see the totals change as they add ingredients. Students who’d rather not see calorie counts can hide the calculator.</p><div class="panel n2 ">
+<h2>Seeing what’s in a meal while customizing it</h2>
+<p>Calories, protein, carbs and fat update as students add ingredients. Students who’d rather not see calorie counts can hide the calculator.</p><div class="panel n2 ">
 <figure><span class="im"><img src="img/croissant.webp" alt="Smoked Salmon Croissant page with 652 calories already shown"></span><figcaption><b>Fixed item</b>The breakdown appears when the item opens.</figcaption></figure>
 <figure><span class="im"><video controls src="video/macros.mp4" poster="img/salad.webp" width="590" height="1278" muted loop playsinline preload="metadata" role="img" aria-label="A salad starts at 0 calories; romaine, avocado, chickpeas and chicken bring it to 469"></video></span><figcaption><b>Custom item</b>The totals update as each ingredient goes into the salad.</figcaption></figure></div>
-</section>
-<section id="allergies">
-<h2>Spotting allergens while customizing</h2>
+<div class="why"><h3>Trade-off: pinned totals or a floating panel</h3>
+<p>My first version floated the calculator over the middle of the screen, where it covered the options. I moved it into the page and pinned the totals to the top as students scroll. They take up a strip of the screen, but every ingredient stays readable.</p></div>
+<h3 class="subhead" id="allergies">Checking for allergens</h3>
 <p>When a dish contains an allergen a student has saved, the item page names it in a warning. Matching icons appear beside individual ingredients so students can check each option before adding it.</p><div class="panel n3 plain">
 <figure><span class="im sheet" style="--under:url(img/allergy-item.webp)"><img src="img/allergy-set.webp" alt="Allergy sheet with milk and egg selected"></span><figcaption><b>Saved preferences</b>Milk and egg are selected.</figcaption></figure>
 <figure><span class="im"><img src="img/allergy-item.webp" alt="Caesar Salad page with red warnings: contains milk and contains egg, on your allergy list"></span><figcaption><b>Allergen warning</b>The salad lists both selected allergies.</figcaption></figure>
@@ -135,28 +137,25 @@ main details{padding:0;overflow:hidden;border-radius:4px}main details summary:fo
 </section>
 <section id="payment">
 <h2>Confirming the payment method</h2>
-<p>Students can check their balance on Home and confirm the account in the bag. Since Meal Points only work on campus, the prototype offers Bear Bucks for off-campus orders.</p><div class="panel n3">
+<p>Students can check their balance on Home and confirm the account in the bag. When a student picks an off-campus restaurant, the prototype explains that Meal Points only work on campus and offers Bear Bucks instead.</p><div class="panel n3">
 <figure><span class="im capture"><img src="img/ghpay1.png" alt="Compare accounts. Meal Points is selected. Each option lists where it works."></span><figcaption><b>Compare accounts</b>Meal Points is selected. Each option lists where it works.</figcaption></figure>
 <figure><span class="im capture"><img src="img/ghpay6.png" alt="Check the bag. Bear Bucks remains visible and editable above checkout."></span><figcaption><b>Check the bag</b>Bear Bucks remains visible and editable above checkout.</figcaption></figure>
 <figure><span class="im capture"><img src="img/ghpay8.png" alt="Verify the receipt. The same account appears on the order details screen."></span><figcaption><b>Verify the receipt</b>The same account appears on the order details screen.</figcaption></figure></div></section>
 <section id="changes">
 <h2>Editing a scheduled order</h2>
-<p>Students can reopen a scheduled order, add another item and save the changes without canceling or starting over. The prototype allows changes until about 20 minutes before pickup.</p><div class="panel n4">
+<p>Students can reopen a scheduled order, add a forgotten item and save the changes without paying for a second order.</p><div class="panel n4">
 <figure><span class="im"><img src="img/edit-order.webp" alt="Orders page with a scheduled Caesar Salad order for 4:45 PM and an Edit order button"></span><figcaption><b>Open the order</b>Edit order sits on the scheduled order.</figcaption></figure>
 <figure><span class="im"><img src="img/edit-bag.webp" alt="The bag with one Caesar Salad and an Update order button"></span><figcaption><b>Return to the bag</b>The main button changes to Update order.</figcaption></figure>
 <figure><span class="im"><img src="img/edit-added.webp" alt="The bag with a Caesar Salad and a BBQ Salad, still scheduled for 4:45 PM"></span><figcaption><b>Add an item</b>A BBQ Salad joins the Caesar Salad.</figcaption></figure>
 <figure><span class="im"><img src="img/edit-updated.webp" alt="Orders page listing both salads with a new total of $29.20"></span><figcaption><b>Save the changes</b>The total updates. Pickup stays at 4:45 PM.</figcaption></figure></div>
+<div class="why"><h3>Trade-off: when an order locks</h3>
+<p>This was my hardest decision because it depends on the kitchen as well as the student. Letting students edit any order would be simpler to explain, but the kitchen starts ASAP orders right away. I locked those and kept scheduled orders editable until about 20 minutes before pickup.</p></div>
 </section>
-<section id="favorites">
-<h2>Returning to a favorite restaurant</h2>
-<p>I added a Favorites row to Home so students can open a saved menu in one tap. Between the first and final designs, I moved search above the restaurant cards so it wouldn’t cover them and replaced storefront photos with dishes.</p><div class="panel n2 ">
-<figure><span class="im"><img src="img/v-first.webp" alt="First home screen, dark, with Meal Points, favorites and restaurants grouped by type"></span><figcaption><b>First layout</b>Search overlaps the bottom row of restaurants.</figcaption></figure>
-<figure class=last><span class="im"><img src="img/home.webp" alt="Final home screen, cream and orange, with a Sort button"></span><figcaption><b>Final design</b>Students can open a favorite directly or sort the full list.</figcaption></figure></div>
-</section>
-<section id="hours">
-<h2>Knowing when a restaurant closes</h2>
-<p>“Open now” doesn’t tell a student whether there’s time to order between classes. I paired the closing time with the restaurant’s status, and students can still browse a closed menu to plan ahead.</p><div class="panel n3">
-<figure><span class="im "><img src="img/stanley.webp" alt="Open. The restaurant lists its closing time."></span><figcaption><b>Open</b>The restaurant lists its closing time.</figcaption></figure>
+<section id="supporting">
+<h2>Supporting improvements</h2>
+<p>A Favorites row on Home saves students from scrolling the full list. In the final design I also moved search above the restaurant cards so it wouldn’t cover them. Each restaurant now shows its closing time, so students can tell whether there’s time to order between classes.</p><div class="panel n4">
+<figure><span class="im"><img src="img/v-first.webp" alt="First home screen, dark, with Meal Points, favorites and restaurants grouped by type"></span><figcaption><b>First Home</b>Search overlaps the bottom row of restaurants.</figcaption></figure>
+<figure><span class="im"><img src="img/home.webp" alt="Final home screen, cream and orange, with a Sort button"></span><figcaption><b>Final Home</b>Favorites open in one tap, and students can sort the full list.</figcaption></figure>
 <figure><span class="im capture"><img src="img/ghpay4.png" alt="Closing soon. Collins Farms closes at 5 PM. Pickup takes about five minutes."></span><figcaption><b>Closing soon</b>Collins Farms closes at 5 PM. Pickup takes about five minutes.</figcaption></figure>
 <figure><span class="im "><img src="img/spice.webp" alt="Closed. The menu stays available for planning ahead."></span><figcaption><b>Closed</b>The menu stays available for planning ahead.</figcaption></figure></div></section>
 <section id="system">
@@ -179,7 +178,7 @@ main details{padding:0;overflow:hidden;border-radius:4px}main details summary:fo
 <h2>What I’d test next</h2>
 <p>I built all 16 menus before another student tried the prototype. Next time I’d test one menu before reusing its components.</p>
 <p>I’d also observe a lunch rush and ask dining staff when orders become final. Kitchen status may be a better trigger than a fixed deadline.</p>
-<p>My next step is a moderated usability study. Students would customize a meal, switch payment accounts and edit a scheduled order, and I’d record where they hesitate or make errors.</p>
+<p>My next step is a moderated usability study. I’d measure how long students take to check a dish against a saved allergy, how often they choose the wrong payment account, and whether they can add an item to a 4:45 PM order without help.</p>
 <p class="small">Independent concept, unaffiliated with Grubhub or WashU Dining. Nutrition values use published WashU Dining data where available and estimates elsewhere. Food photography comes from the restaurants’ Grubhub listings.</p>
 <p class="go"><a target="_blank" rel="noopener" class="btn" href="https://www.figma.com/proto/32hOxbwZwCkYronGoyQyOH/WashU-Dining-%E2%80%93-Grubhub-Redesign?node-id=6-2">Try the prototype<svg class="external-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M5 4h11v11"/></svg></a></p></section></main></div><dialog aria-label="Screen preview"><div class="tools"><button id="prev" aria-label="Previous screen">←</button><span id="count"></span><button id="next" aria-label="Next screen">→</button><button id="close">Close</button></div><div id="view"></div>
 <p id="caption" aria-live="polite"></p></dialog></div>
