@@ -7,6 +7,13 @@ O.addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);a
 const open=o=>{C.classList.toggle('open',o);M.setAttribute('aria-expanded',o)};M.onclick=()=>open(!C.classList.contains('open'));
 R.addEventListener('click',e=>{const a=e.target.closest('aside a');if(a){e.preventDefault();open(false);const s=$(a.getAttribute('href'));O.scrollTo({top:s.id=='overview'?0:O.scrollTop+s.getBoundingClientRect().top-44,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}else if(!e.target.closest('aside,#menu'))open(false)});
 R.addEventListener('keydown',e=>{if(e.key=='Escape'&&C.classList.contains('open')){e.stopPropagation();open(false);M.focus()}});
+// Faebler stories: the buttons glide the row sideways, and the band takes each story's color
+if($('.track')){const T=$('.track'),B=[...R.querySelectorAll('.tabs button')],P=[...T.children],row=$('.tabs');let at=0;
+const mark=k=>{if(k===at||!P[k])return;at=k;$('#stories').style.setProperty('--c',P[k].dataset.c);B.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));P.forEach((s,i)=>s.classList.toggle('on',i===k));row.scrollTo({left:B[k].offsetLeft-row.offsetLeft-20,behavior:'smooth'})};
+const go=k=>T.scrollTo({left:k*T.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+T.addEventListener('scroll',()=>mark(Math.round(T.scrollLeft/T.clientWidth)),{passive:true});B.forEach((b,i)=>b.onclick=()=>go(i));
+T.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();e.stopPropagation();go(Math.max(0,Math.min(P.length-1,at+d)))}});
+const K=[...R.querySelectorAll('.kinds button')];K.forEach(b=>b.onclick=()=>{K.forEach(x=>x.setAttribute('aria-pressed',x===b));R.querySelectorAll('.wall figure').forEach(f=>{f.hidden=b.dataset.k!=='all'&&f.dataset.k!==b.dataset.k})})}
 if(R.querySelector('dialog')){
 /** @param {string} s @param {ParentNode} [scope] */
 function $(s,scope=R){
@@ -58,7 +65,7 @@ R.querySelectorAll('main figure').forEach(figure=>{
  target.tabIndex=0;target.setAttribute('role','button');target.setAttribute('aria-label','Enlarge '+$('img',figure).getAttribute('alt'))
  target.onclick=()=>{
   if(!figure.parentNode)return
-  group=[...figure.parentNode.querySelectorAll('figure')].filter(x=>!x.querySelector('video'))
+  group=[...figure.parentNode.querySelectorAll('figure')].filter(x=>!x.hidden&&!x.querySelector('video'))
   current=group.indexOf(figure);show(0)
   $('#next').hidden=$('#prev').hidden=group.length===1
   dialog.showModal();$('#close').focus()
