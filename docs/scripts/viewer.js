@@ -47,7 +47,7 @@ function show(step){
  // enlarged: the full picture, over the small one that is already here
  let whole=clone
  const old=clone.tagName==='IMG'?clone:clone.querySelector('img'),here=figure.querySelector('img')
- if(old&&here&&old.srcset){
+ if(old&&here&&old.srcset&&here.hasAttribute('width')){
   // a new element, so the browser takes the full picture's own size and not the small one's
   const big=new Image(+here.getAttribute('width'),+here.getAttribute('height'));big.alt=old.alt
   if(here.currentSrc)big.style.background=`url("${here.currentSrc}") center/cover`
@@ -55,6 +55,7 @@ function show(step){
  }
  if(whole.tagName==='IMG')whole.className='full'
  $('#view').className='panel'
+ if(whole===clone&&old&&old.srcset){old.removeAttribute('srcset');old.removeAttribute('sizes')}
  $('#view').replaceChildren(whole)
  $('#caption').innerHTML=$('figcaption',figure).innerHTML
  $('#count').textContent=(current+1)+' / '+group.length
