@@ -49,7 +49,7 @@ figcaption b{display:block;font-size:16px}
 .go{margin:0;max-width:none!important}
 .go .btn{display:flex;justify-content:space-between;border-top:0;padding:16px clamp(16px,2vw,28px);font-size:18px}
 .small{font-size:15px;color:var(--soft);margin-top:18px}
-@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.panel figure,.types figure{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
 @keyframes up{from{opacity:.3;transform:translateY(28px)}}
 .hero .im{animation:lift linear both;animation-timeline:scroll();animation-range:0 90vh}
 .hero .im:nth-child(2){animation-name:lift2}
@@ -223,7 +223,7 @@ section>p.result{margin-top:24px}.result b{margin-right:6px}.split.first{margin-
 @media(max-width:740px){.anno,.beside{grid-template-columns:1fr}.beside .panel.n1:not(#view){display:block;overflow:visible;margin:0;padding:0;max-width:262px}.types.two{grid-template-columns:1fr 1fr}.record{grid-template-columns:1fr}.record>div{padding:14px 18px}.record>div+div{padding-top:0}
 .anno .panel.n2:not(#view){margin:0 calc(-1*var(--m)) 0;gap:26px;max-width:none}.pin{right:-11px}.visual .panel.n3:not(#view){margin:0 calc(-1*var(--m)) 0}.types.one{grid-template-columns:1fr}
 .merge{grid-template-columns:1fr;justify-items:center}.merge ul{width:100%}.merge>span{transform:rotate(90deg)}.anno .panel.n1:not(#view){display:block;overflow:visible;margin:0;padding:0;max-width:290px}
-.grid thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.grid,.grid tbody,.grid tr,.grid td{display:block}.grid tr{border-top:2px solid var(--ink);padding:12px 0 18px}.grid td{border:0;padding:0 0 8px}.grid td:first-child p{font-weight:600}.grid td:last-child{padding:10px 14px}
+.grid thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.grid,.grid tbody,.grid tr,.grid td{display:block}.grid tr{border:2px solid var(--ink)}.grid tr+tr{margin-top:18px}.grid td{border:0;padding:0;display:grid;grid-template-columns:88px minmax(0,1fr)}.grid td+td{border-top:1px solid #c9c6bf}.grid td::before{padding:12px 0 12px 12px;font-size:14px;font-weight:600;line-height:1.75;color:var(--soft)}.grid td:nth-child(1)::before{content:"My brief"}.grid td:nth-child(2)::before{content:"I found"}.grid td:nth-child(3)::before{content:"I changed"}.grid td p{padding:12px 14px 12px 10px;font-size:16px;border-left:1px solid #c9c6bf}.grid td:first-child p{font-weight:600}.grid td:last-child{padding:0}.grid td:last-child::before{color:var(--acc)}
 .rules{columns:1}.found{grid-template-columns:1fr}.dec{gap:16px}.dec b{font-size:76px}.types.row{grid-template-columns:1fr}.labels div{grid-template-columns:1fr;gap:2px}.path li{padding-left:50px}section>p.again{margin-left:50px}.change{grid-template-columns:1fr}.change figure{max-width:340px}}
 @media(max-width:560px){}
 /* One rhythm: 16 between text, --in around anything visual, --sub before a subheading. */
