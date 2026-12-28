@@ -115,7 +115,7 @@ main section>p:not(.go),main .why p{max-width:44rem}
 <p class="sub">Campus ordering at WashU</p>
 
 <p class="intro">I redesigned Grubhub’s campus ordering flow so WashU students can see nutrition totals and allergen warnings as they customize a meal, confirm how they’ll pay and correct a scheduled order after checkout.</p><a target="_blank" rel="noopener" class="btn" href="https://www.figma.com/proto/32hOxbwZwCkYronGoyQyOH/WashU-Dining-%E2%80%93-Grubhub-Redesign?node-id=6-2">Try the prototype<svg class="external-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div><div class="hero"><span class="im"><img src="img/collins.webp" alt="Redesigned restaurant page for Collins Farms"></span><span class="im"><img src="img/home.webp" srcset="img/home-s.webp 590w, img/home.webp 786w" sizes="(max-width:740px) 262px, 292px" alt="Redesigned home screen"></span><span class="im"><img src="img/salad.webp" srcset="img/salad-s.webp 590w, img/salad.webp 786w" sizes="(max-width:740px) 262px, 292px" alt="Redesigned build-your-own salad page"></span></div></div>
-<dl class="details"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Timeline</dt><dd>Nov – Dec 2026</dd></div><div><dt>Tools</dt><dd>Figma, Claude</dd></div></dl></div>
+<dl class="details"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Timeline</dt><dd>Nov – Dec 2026</dd></div><div><dt>Tools</dt><dd>Figma, Claude, ChatGPT</dd></div></dl></div>
 <section id="research">
 <h2>Where students needed more control</h2>
 <p>In conversations with other students, five asked for a clearer nutritional breakdown and three said they had accidentally paid with the wrong card.</p>
@@ -143,26 +143,27 @@ main section>p:not(.go),main .why p{max-width:44rem}
 </section>
 <section id="payment">
 <h2>Confirming the payment method</h2>
-<p>Students can check their balance on Home and confirm the account in the bag. When a student picks an off-campus restaurant, the prototype explains that Meal Points only work on campus and offers Bear Bucks instead.</p><div class="panel n3">
-<figure><span class="im capture"><img src="img/ghpay1.webp" alt="Compare accounts. Meal Points is selected. Each option lists where it works."></span><figcaption><b>Compare accounts</b>Meal Points is selected. Each option lists where it works.</figcaption></figure>
-<figure><span class="im capture"><img src="img/ghpay6.webp" alt="Check the bag. Bear Bucks remains visible and editable above checkout."></span><figcaption><b>Check the bag</b>Bear Bucks remains visible and editable above checkout.</figcaption></figure>
-<figure><span class="im capture"><img src="img/ghpay8.webp" alt="Verify the receipt. The same account appears on the order details screen."></span><figcaption><b>Verify the receipt</b>The same account appears on the order details screen.</figcaption></figure></div></section>
+<p>Students can check their balance on Home, confirm the account in the bag and see it again on a review screen before they place the order. When a student picks an off-campus restaurant, the prototype explains that Meal Points only work on campus and offers Bear Bucks instead.</p><div class="panel n4">
+<figure><span class="im"><img src="img/ghpay1.webp" alt="Compare accounts. Meal Points is selected. Each option lists where it works."></span><figcaption><b>Compare accounts</b>Meal Points is selected. Each option lists where it works.</figcaption></figure>
+<figure><span class="im"><img src="img/ghpay6.webp" alt="Check the bag. Bear Bucks remains visible and editable above checkout."></span><figcaption><b>Check the bag</b>Bear Bucks remains visible and editable above checkout.</figcaption></figure>
+<figure><span class="im"><img src="img/review.webp" alt="Review order screen with pickup time, Bear Bucks, the salad and a Place order button for $12.55"></span><figcaption><b>Review the order</b>The account and total appear before the order goes in.</figcaption></figure>
+<figure><span class="im"><img src="img/ghpay8.webp" alt="Verify the receipt. The same account appears on the order details screen."></span><figcaption><b>Verify the receipt</b>The same account appears on the order details screen.</figcaption></figure></div></section>
 <section id="changes">
 <h2>Editing or canceling a scheduled order</h2>
-<p>Students can reopen a scheduled order to add a forgotten item, change an item’s customizations or cancel it. Fixing a mistake doesn’t mean paying for a second order.</p><div class="panel n4">
+<p>Students can reopen a scheduled order to add a forgotten item, change an item’s customizations or cancel it. A review screen shows the new total before the change is saved. Fixing a mistake doesn’t mean paying for a second order.</p><div class="panel n4">
 <figure><span class="im"><img src="img/edit-order.webp" srcset="img/edit-order-s.webp 590w, img/edit-order.webp 786w" sizes="(max-width:740px) 262px, 292px" alt="Orders page with a scheduled Caesar Salad order for 4:45 PM and an Edit order button"></span><figcaption><b>Open the order</b>Edit order sits on the scheduled order.</figcaption></figure>
 <figure><span class="im"><img src="img/edit-bag.webp" srcset="img/edit-bag-s.webp 590w, img/edit-bag.webp 786w" sizes="(max-width:740px) 262px, 292px" alt="The bag with one Caesar Salad and an Update order button"></span><figcaption><b>Return to the bag</b>The main button changes to Update order.</figcaption></figure>
 <figure><span class="im"><img src="img/edit-added.webp" srcset="img/edit-added-s.webp 590w, img/edit-added.webp 786w" sizes="(max-width:740px) 262px, 292px" alt="The bag with a Caesar Salad and a BBQ Salad, still scheduled for 4:45 PM"></span><figcaption><b>Add an item</b>A BBQ Salad joins the Caesar Salad.</figcaption></figure>
 <figure><span class="im"><img src="img/edit-updated.webp" srcset="img/edit-updated-s.webp 590w, img/edit-updated.webp 786w" sizes="(max-width:740px) 262px, 292px" alt="Orders page listing both salads with a new total of $29.20"></span><figcaption><b>Save the changes</b>The total updates. Pickup stays at 4:45 PM.</figcaption></figure></div>
 <div class="why"><h3>Trade-off: when an order locks</h3>
-<p>This was my hardest decision because it depends on the kitchen as well as the student. Letting students change any order would be simpler to explain, but the kitchen starts ASAP orders right away. I locked those and let students edit or cancel scheduled orders until about 20 minutes before pickup.</p></div>
+<p>This was my hardest decision because it depends on the kitchen as well as the student. Letting students change any order would be simpler to explain, but the kitchen starts ASAP orders right away. I locked those and let students edit or cancel scheduled orders until 20 minutes before pickup or until prep starts, whichever comes first.</p></div>
 </section>
 <section id="supporting">
 <h2>Supporting improvements</h2>
 <p>A Favorites row on Home saves students from scrolling the full list. In the final design I also moved search above the restaurant cards so it wouldn’t cover them. Each restaurant now shows its closing time, so students can tell whether there’s time to order between classes.</p><div class="panel n4">
 <figure><span class="im"><img src="img/v-first.webp" alt="First home screen, dark, with Meal Points, favorites and restaurants grouped by type"></span><figcaption><b>First Home</b>Search overlaps the bottom row of restaurants.</figcaption></figure>
 <figure><span class="im"><img src="img/home.webp" srcset="img/home-s.webp 590w, img/home.webp 786w" sizes="(max-width:740px) 262px, 292px" alt="Final home screen, cream and orange, with a Sort button"></span><figcaption><b>Final Home</b>Favorites open in one tap, and students can sort the full list.</figcaption></figure>
-<figure><span class="im capture"><img src="img/ghpay4.webp" alt="Closing soon. Collins Farms closes at 5 PM. Pickup takes about five minutes."></span><figcaption><b>Closing soon</b>Collins Farms closes at 5 PM. Pickup takes about five minutes.</figcaption></figure>
+<figure><span class="im"><img src="img/ghpay4.webp" alt="Closing soon. Collins Farms closes at 5 PM. Pickup takes about five minutes."></span><figcaption><b>Closing soon</b>Collins Farms closes at 5 PM. Pickup takes about five minutes.</figcaption></figure>
 <figure><span class="im "><img src="img/spice.webp" alt="Closed. The menu stays available for planning ahead."></span><figcaption><b>Closed</b>The menu stays available for planning ahead.</figcaption></figure></div></section>
 <section id="system">
 <h2>Typography and color</h2>
@@ -171,7 +172,7 @@ main section>p:not(.go),main .why p{max-width:44rem}
 <figure><img src="img/t-f-fraunces.webp" alt="Café Bergson header in Fraunces"><figcaption>Fraunces and DM Sans</figcaption></figure>
 <figure class=last><img src="img/t-bergson.webp" alt="Café Bergson header in Figtree"><figcaption><b>Figtree, final choice</b></figcaption></figure></div>
 
-<p class="palette">Orange highlights primary actions. Text labels reinforce status colors.</p><div class="sw"><div style="background:#d43d17;color:#fff">Actions</div><div style="background:#ffcfb2">Header gradient</div><div style="background:#fff6ec">Background</div><div style="background:#1c8448;color:#fff">Open</div><div style="background:#b25e00;color:#fff">Closing soon</div><div style="background:#d7372a;color:#fff">Closed</div></div></section>
+<p class="palette">Orange highlights primary actions. Text labels reinforce status colors.</p><div class="sw"><div style="background:#d43d17;color:#fff">Actions</div><div style="background:#ffcfb2">Header gradient</div><div style="background:#fffaf6">Background</div><div style="background:#1a7540;color:#fff">Open</div><div style="background:#894311;color:#fff">Closing soon</div><div style="background:#d7372a;color:#fff">Closed</div></div></section>
 <section id="ai">
 <h2>Checking the prototype across menus</h2>
 <p>I connected Claude to Figma to build editable layers and test interactions. I defined the scope, reviewed changes and required approval for structural edits.</p><div class="split"><div>
@@ -179,12 +180,14 @@ main section>p:not(.go),main .why p{max-width:44rem}
 <p>An empty salad showed a milk warning during a test order. I directed a fix across custom items so the totals and warnings reflect the selected ingredients.</p></div><div>
 <h3>Incorrect item links</h3>
 <p>I directed an automated audit across 16 menus covering 35 items and about 120 option combinations. It identified 24 cards that opened the wrong item. I had those links corrected.</p></div></div>
+<div class="why"><h3>Missing review step</h3>
+<p>I directed a second AI-assisted audit covering 315 menu cards and 162 option combinations. It logged 26 issues, including a checkout button that placed the order without a review step. I approved six rule changes, then had the main flows retested.</p></div>
 </section>
 <section id="evaluation">
 <h2>What I’d test next</h2>
 <p>I built all 16 menus before another student tried the prototype. Next time I’d test one menu before reusing its components.</p>
 <p>I’d also observe a lunch rush and ask dining staff when orders become final. Kitchen status may be a better trigger than a fixed deadline.</p>
 <p>My next step is a moderated usability study. I’d measure how long students take to check a dish against a saved allergy, how often they choose the wrong payment account, and whether they can add an item to a 4:45 PM order without help.</p>
-<p class="small">Independent concept, unaffiliated with Grubhub or WashU Dining. Nutrition values use published WashU Dining data where available and estimates elsewhere. Food photography comes from the restaurants’ Grubhub listings.</p>
+<p class="small">Independent concept, unaffiliated with Grubhub or WashU Dining. Nutrition values use published WashU Dining data where available and estimates elsewhere. Most food photography comes from the restaurants’ Grubhub listings. A few images are AI-generated.</p>
 <p class="go"><a target="_blank" rel="noopener" class="btn" href="https://www.figma.com/proto/32hOxbwZwCkYronGoyQyOH/WashU-Dining-%E2%80%93-Grubhub-Redesign?node-id=6-2">Try the prototype<svg class="external-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M5 4h11v11"/></svg></a></p></section></main></div><dialog aria-label="Screen preview"><div class="tools"><button id="prev" aria-label="Previous screen">←</button><span id="count"></span><button id="next" aria-label="Next screen">→</button><button id="close">Close</button></div><div id="view"></div>
 <p id="caption" aria-live="polite"></p></dialog></div>
