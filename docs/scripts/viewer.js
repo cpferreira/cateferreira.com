@@ -7,6 +7,7 @@ O.addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);a
 const open=o=>{C.classList.toggle('open',o);M.setAttribute('aria-expanded',o)};M.onclick=()=>open(!C.classList.contains('open'));
 R.addEventListener('click',e=>{const a=e.target.closest('aside a');if(a){e.preventDefault();open(false);const s=$(a.getAttribute('href'));O.scrollTo({top:s.id=='overview'?0:O.scrollTop+s.getBoundingClientRect().top-44,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}else if(!e.target.closest('aside,#menu'))open(false)});
 R.addEventListener('keydown',e=>{if(e.key=='Escape'&&C.classList.contains('open')){e.stopPropagation();open(false);M.focus()}});
+if($('#worlds-app'))openWorlds(R);
 if(R.querySelector('dialog')){
 /** @param {string} s @param {ParentNode} [scope] */
 function $(s,scope=R){

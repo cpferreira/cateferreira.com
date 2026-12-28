@@ -8,6 +8,10 @@ for (const id of ['grubhub', 'probe', 'faebler']) {
   }
   cases[id] = html
 }
+// The Faebler viewer names its pictures in JavaScript, so check those files too.
+for (const [,file] of readFileSync('docs/scripts/worlds.js', 'utf8').matchAll(/\['([\w-]+)','/g)) {
+  if (!existsSync('docs/img/faebler/'+file+'.webp')) throw Error('Missing asset '+file)
+}
 writeFileSync('docs/scripts/studies.js', 'window.CASES='+JSON.stringify(cases)+'\n')
 
 // Allow JavaScript only from the portfolio's script directory on each deployment.
