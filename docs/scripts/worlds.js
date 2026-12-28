@@ -116,7 +116,7 @@ window.openWorlds=R=>{
   next.alt=alt
   const place=()=>{
    if(mine!==request)return
-   const old=frame.querySelector('img')
+   const old=frame.lastElementChild
    if(old&&old.getAttribute('src')===src(file)){old.alt=alt;return}
    frame.classList.toggle('square',next.naturalWidth>next.naturalHeight*.9)
    frame.querySelectorAll('img:not(:last-child)').forEach(i=>i.remove())
