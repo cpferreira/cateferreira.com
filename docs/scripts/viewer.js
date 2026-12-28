@@ -3,14 +3,18 @@ const $=q=>R.querySelector(q),O=document.getElementById('proj'),C=$('.case'),M=$
 $('.top a span').textContent=back;
 // the sidebar follows the section on screen
 let t=0,now;const read=()=>{t=0;if(!host.isConnected){O.removeEventListener('scroll',ask);removeEventListener('resize',ask);return}const k=$('main').getBoundingClientRect().bottom<innerHeight+4?L.length-1:Math.max(0,...S.map((s,i)=>s.getBoundingClientRect().top<innerHeight*.4?i:-1));if(k!==now){now=k;L.forEach((a,i)=>i==k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}bar.style.transform=`translateY(${L[k].offsetTop}px)`;bar.style.height=L[k].offsetHeight+'px'},ask=()=>{t=t||requestAnimationFrame(read)};
+// fetch pictures a little before they scroll into view; browsers only do this by themselves for the main page, not for a page that scrolls inside it
+const near=new IntersectionObserver(L=>L.forEach(e=>{if(e.isIntersecting){near.unobserve(e.target);e.target.loading='eager'}}),{root:O,rootMargin:'1400px 0px'});R.querySelectorAll('img[loading=lazy]').forEach(i=>{if(!i.closest('.track'))near.observe(i)});
 O.addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);ask();
 const open=o=>{C.classList.toggle('open',o);M.setAttribute('aria-expanded',o)};M.onclick=()=>open(!C.classList.contains('open'));
 R.addEventListener('click',e=>{const a=e.target.closest('aside a');if(a){e.preventDefault();open(false);const s=$(a.getAttribute('href'));O.scrollTo({top:s.id=='overview'?0:O.scrollTop+s.getBoundingClientRect().top-44,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}else if(!e.target.closest('aside,#menu'))open(false)});
 R.addEventListener('keydown',e=>{if(e.key=='Escape'&&C.classList.contains('open')){e.stopPropagation();open(false);M.focus()}});
 // Faebler stories: the buttons glide the row sideways, and the band takes each story's color
 if($('.track')){const T=$('.track'),B=[...R.querySelectorAll('.tabs button')],P=[...T.children],row=$('.tabs');let at=0;
-const mark=k=>{if(k===at||!P[k])return;at=k;$('#stories').style.setProperty('--c',P[k].dataset.c);B.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));P.forEach((s,i)=>s.classList.toggle('on',i===k));row.scrollTo({left:B[k].offsetLeft-row.offsetLeft-20,behavior:'smooth'})};
-let want=0;const go=k=>{want=Math.max(0,Math.min(P.length-1,k));T.scrollTo({left:want*T.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
+// the story on screen first, then the ones on either side of it
+const get=k=>Promise.all((P[k]?[...P[k].querySelectorAll('img')]:[]).map(i=>{i.loading='eager';return i.decode().catch(()=>{})})),warm=k=>get(k).then(()=>{if(k===want){get(k+1);get(k-1)}});const first=new IntersectionObserver(L=>{if(L.some(e=>e.isIntersecting)){first.disconnect();warm(at)}},{root:O,rootMargin:'1000px 0px'});first.observe($('#stories'));
+let want=0;const mark=k=>{if(k===at||!P[k])return;at=k;warm(k);$('#stories').style.setProperty('--c',P[k].dataset.c);B.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));P.forEach((s,i)=>s.classList.toggle('on',i===k));row.scrollTo({left:B[k].offsetLeft-row.offsetLeft-20,behavior:'smooth'})};
+const go=k=>{want=Math.max(0,Math.min(P.length-1,k));warm(want);T.scrollTo({left:want*T.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 T.addEventListener('scroll',()=>mark(Math.round(T.scrollLeft/T.clientWidth)),{passive:true});B.forEach((b,i)=>b.onclick=()=>go(i));
 T.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();e.stopPropagation();go(want+d)}});
 // a finger drags the row; up and down stays with the page (see touch-action)
@@ -40,9 +44,18 @@ function show(step){
  dialog.scrollTop=0; const figure=group[current]
  const clone=/** @type {HTMLElement} */ ($('.im,img',figure).cloneNode(true))
  clone.removeAttribute('role');clone.removeAttribute('tabindex');clone.removeAttribute('aria-label')
- if(clone.tagName==='IMG')clone.className='full'
+ // enlarged: the full picture, over the small one that is already here
+ let whole=clone
+ const old=clone.tagName==='IMG'?clone:clone.querySelector('img'),here=figure.querySelector('img')
+ if(old&&here&&old.srcset){
+  // a new element, so the browser takes the full picture's own size and not the small one's
+  const big=new Image(+here.getAttribute('width'),+here.getAttribute('height'));big.alt=old.alt
+  if(here.currentSrc)big.style.background=`url("${here.currentSrc}") center/cover`
+  big.src=here.getAttribute('src');if(old===clone)whole=big;else old.replaceWith(big)
+ }
+ if(whole.tagName==='IMG')whole.className='full'
  $('#view').className='panel'
- $('#view').replaceChildren(clone)
+ $('#view').replaceChildren(whole)
  $('#caption').innerHTML=$('figcaption',figure).innerHTML
  $('#count').textContent=(current+1)+' / '+group.length
 }

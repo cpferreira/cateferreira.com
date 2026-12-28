@@ -6,6 +6,10 @@ for (const id of ['grubhub', 'probe', 'faebler']) {
   for (const [,path] of html.matchAll(/(?:src|poster)="([^"]+)"/g)) {
     if (!existsSync('docs/'+path)) throw Error('Missing asset '+path)
   }
+  for (const [,set] of html.matchAll(/srcset="([^"]+)"/g)) for (const part of set.split(',')) {
+    const path = part.trim().split(' ')[0]
+    if (!existsSync('docs/'+path)) throw Error('Missing asset '+path)
+  }
   cases[id] = html
 }
 writeFileSync('docs/scripts/studies.js', 'window.CASES='+JSON.stringify(cases)+'\n')
