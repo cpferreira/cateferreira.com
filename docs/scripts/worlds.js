@@ -26,8 +26,8 @@ const WORLDS=[
   ['rabbit-scene','Under the gate','Peter squeezing under the garden gate']]}},
  {name:'Around the World in Eighty Days',sets:{poster:[
   ['world-run','Phileas Fogg','Phileas Fogg running along a railway track with a red suitcase'],
-  ['world-balloon','The journey','A hot air balloon above a steamship and a steam train']],painted:[
-  ['world-study','Phileas Fogg','Phileas Fogg checking his watch in his study, beside a globe and trunks']]}},
+  ['world-balloon','The journey','A hot air balloon above a steamship and a steam train'],
+  ['world-study','The study','Phileas Fogg checking his watch in his study, beside a globe and trunks']]}},
  {name:'Seven Dials Mystery',sets:{sepia:[
   ['dials-person','Bundle Brent','Bundle Brent in a brown 1920s coat and cloche hat'],
   ['dials-place','House and street','A country house above a London street, in sepia ink'],
