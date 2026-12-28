@@ -3,7 +3,7 @@ window.PROJECTS = [
     line: 'Making campus dining hours, allergens, macronutrients and payment easy to find.' },
   { id: 'probe', station: 2, poster: ['Nutrition', 'past calories'], name: 'Probe', kind: 'App, in progress', short: 'Probe',
     line: 'A food journal that looks beyond calories.' },
-  { id: 'faebler', station: 1, poster: ['A look for a', 'whole website'], name: 'Faebler', kind: 'Brand and images', short: 'Faebler',
+  { id: 'faebler', station: 1, poster: ['Pictures for', 'different worlds'], name: 'Faebler', kind: 'Brand and images', short: 'Faebler',
     line: 'Making character and scene images for a company website.' },
   { id: 'drawings', station: 3, poster: ['Made by hand'], name: 'Drawings', kind: 'Drawing and painting', short: 'Drawings',
     line: 'Work by hand: painting, drawing and drafting.' }
