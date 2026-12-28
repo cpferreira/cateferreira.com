@@ -10,9 +10,18 @@ R.addEventListener('keydown',e=>{if(e.key=='Escape'&&C.classList.contains('open'
 // Faebler stories: the buttons glide the row sideways, and the band takes each story's color
 if($('.track')){const T=$('.track'),B=[...R.querySelectorAll('.tabs button')],P=[...T.children],row=$('.tabs');let at=0;
 const mark=k=>{if(k===at||!P[k])return;at=k;$('#stories').style.setProperty('--c',P[k].dataset.c);B.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));P.forEach((s,i)=>s.classList.toggle('on',i===k));row.scrollTo({left:B[k].offsetLeft-row.offsetLeft-20,behavior:'smooth'})};
-const go=k=>T.scrollTo({left:k*T.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+let want=0;const go=k=>{want=Math.max(0,Math.min(P.length-1,k));T.scrollTo({left:want*T.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 T.addEventListener('scroll',()=>mark(Math.round(T.scrollLeft/T.clientWidth)),{passive:true});B.forEach((b,i)=>b.onclick=()=>go(i));
-T.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();e.stopPropagation();go(Math.max(0,Math.min(P.length-1,at+d)))}});
+T.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();e.stopPropagation();go(want+d)}});
+// a finger drags the row; up and down stays with the page (see touch-action)
+let d=null,moved=0;T.addEventListener('pointerdown',e=>{moved=0;if(e.pointerType!=='mouse'&&e.isPrimary)d={x:e.clientX,l:T.scrollLeft,t:e.timeStamp}});
+T.addEventListener('pointermove',e=>{if(!d||!e.isPrimary)return;const x=d.x-e.clientX;if(!moved&&Math.abs(x)<8)return;if(!moved){moved=1;T.setPointerCapture(e.pointerId)}T.scrollTo({left:d.l+x,behavior:'instant'})});
+const lift=e=>{if(!d||!e.isPrimary)return;const x=d.x-e.clientX,quick=e.timeStamp-d.t<350;d=null;if(moved)go(e.type==='pointerup'&&Math.abs(x)>(quick?36:T.clientWidth*.3)?want+Math.sign(x):want)};
+T.addEventListener('pointerup',lift);T.addEventListener('pointercancel',lift);T.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=0}},true);
+// a sideways trackpad swipe moves one story; anything mostly up or down is left to the page
+let sum=0,seen=0,held=false,was=0;T.addEventListener('wheel',e=>{const a=Math.abs(e.deltaX);if(a<=Math.abs(e.deltaY)*1.2)return;e.preventDefault();const fresh=e.timeStamp-seen>140||held&&a>was*1.6+8;seen=e.timeStamp;was=a;if(fresh){sum=0;held=false}if(held)return;sum+=e.deltaX;if(Math.abs(sum)>40){held=true;go(want+Math.sign(sum))}},{passive:false});
+// keep the chosen story in place when the window changes size or the keyboard moves into another one
+new ResizeObserver(()=>T.scrollTo({left:want*T.clientWidth,behavior:'instant'})).observe(T);T.addEventListener('focusin',e=>{const k=P.findIndex(s=>s.contains(e.target));if(k>=0&&k!==want)go(k)});
 const K=[...R.querySelectorAll('.kinds button')];K.forEach(b=>b.onclick=()=>{K.forEach(x=>x.setAttribute('aria-pressed',x===b));R.querySelectorAll('.wall figure').forEach(f=>{f.hidden=b.dataset.k!=='all'&&f.dataset.k!==b.dataset.k})})}
 if(R.querySelector('dialog')){
 /** @param {string} s @param {ParentNode} [scope] */
