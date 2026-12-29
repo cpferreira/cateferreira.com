@@ -255,11 +255,11 @@ main{--measure:44rem}main section>p:not(.go),main .decision>p:not(.tag){max-widt
 <dl class="details"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Timeline</dt><dd>Dec 2026 – present</dd></div><div><dt>Tools</dt><dd>Figma, Claude, Codex, ChatGPT, Gemini Deep Research</dd></div></dl><div class="glance"><h2>At a glance</h2><dl><div class="hd" aria-hidden="true"><span>Problem</span><span>My solution</span></div><div><dt>Calories and macros don’t show which nutrients are missing</dt><dd>Four scores, compared side by side on Home</dd></div><div><dt>A score alone doesn’t explain itself</dt><dd>Every score opens to its nutrients, foods and studies</dd></div><div><dt>Many compounds have no official daily amount</dt><dd>Amounts listed beside the score, not counted in it</dd></div><div><dt>One ingredient grade hides how strong the evidence is</dt><dd>Three plain labels that state the finding</dd></div></dl></div></div>
 <section id="research">
 <h2>What research changed in my brief</h2>
-<p>Before designing the scores, I used Gemini Deep Research to review human trials, nutrient guidelines and competing apps. It overturned four ideas in my brief. I haven’t interviewed users yet, so my audience, health-conscious people who want more than macros, is still an assumption to test.</p>
-<table class="grid"><thead><tr><th scope="col"><p>My brief said</p></th><th scope="col"><p>What I found</p></th><th scope="col"><p>What I changed</p></th></tr></thead><tbody><tr><td><p>Ring scores are “the sum of the scores of each of the foods the user has eaten.”</p></td><td><p>Nutrients do different jobs, so extra of one can’t replace another. Adding everything up would let a high score hide what’s missing.</p></td><td><p>Each nutrient fills only its own share of a score.</p></td></tr>
-<tr><td><p>Score “lesser-known compounds such as prebiotics, antioxidants, lipids, polyphenols.”</p></td><td><p>Six of the 12 nutrients and compounds I audited have no official daily amount, so there’s no target to score against.</p></td><td><p>Only nutrients with an official amount are scored. Other compounds are listed beside the score.</p></td></tr>
-<tr><td><p>Include “a ring for ingredient safety.”</p></td><td><p>Labels rarely say how much of an additive a food contains, so any score would be a guess.</p></td><td><p>Ingredient Review states findings without a score.</p></td></tr>
-<tr><td><p>Six categories, from Gut Health to Eyes &amp; Skin.</p></td><td><p>Some overlapped, or implied health claims a food log can’t support.</p></td><td><p>Four categories.</p></td></tr></tbody></table>
+<p>Before designing the scores, I used Gemini Deep Research to review human trials, nutrient guidelines and competing apps. It challenged four ideas from my original brief:</p>
+<table class="grid"><thead><tr><th scope="col"><p>My brief said</p></th><th scope="col"><p>What I found</p></th><th scope="col"><p>What I changed</p></th></tr></thead><tbody><tr><td><p>Health scores are the sum of each food’s contribution.</p></td><td><p>Nutrients do different jobs, so extra of one can’t replace another. Adding everything up would let a high score hide potential gaps.</p></td><td><p>Each nutrient fills only its own share of a score.</p></td></tr>
+<tr><td><p>Score “lesser-known compounds such as prebiotics, antioxidants, lipids, polyphenols.”</p></td><td><p>Some compounds have no official daily amount, so there’s no target to score against.</p></td><td><p>Only nutrients with an official amount are scored. Other compounds are listed beside the score.</p></td></tr>
+<tr><td><p>Include a score for ingredient safety.</p></td><td><p>Labels rarely say how much of an additive a food contains, so any score would be a guess.</p></td><td><p>Ingredient Review states findings without a score.</p></td></tr>
+<tr><td><p>Six categories, from Gut Health to Eyes &amp; Skin.</p></td><td><p>Some overlapped or implied health claims a food log can’t support.</p></td><td><p>Four categories.</p></td></tr></tbody></table>
 </section>
 <section id="decisions">
 <h2>Three decisions that shaped Probe</h2>
@@ -273,19 +273,19 @@ main{--measure:44rem}main section>p:not(.go),main .decision>p:not(.tag){max-widt
 
 </div>
 <div class="decision"><header class="dec"><b aria-hidden="true">02</b><h3 class="big"><span class="vh">Decision 2: </span>Let people trace every score to its source</h3></header>
-<p>Each score opens in layers, from one number down to a single study.</p>
+<p>Tap a score to see the nutrients behind it, then tap a nutrient or compound to see its food sources and the studies.</p>
 <div class="anno"><div class="panel n1"><figure><span class="im"><video controls src="probe/video/flow.mp4" poster="probe/img/home.webp" width="590" height="1278" muted loop playsinline preload="metadata" role="img" aria-label="Opening Heart and Metabolism from Home, then its score page, everything in the score, anthocyanins where circles show the strength of each study, and a blueberry study"></video></span></figure></div>
 <ol class="notes"><li><b>Pick a score</b>The column widens to show its full name.</li><li><b>See what’s behind it</b>The top nutrients appear under the score.</li><li><b>See everything</b>Nutrients count toward the score. Compounds are listed separately.</li><li><b>Open a compound</b>Tap a day to see the amount and its top sources.</li><li><b>Read the study</b>One to three circles mark weak, moderate or strong evidence.</li></ol></div>
 <h4 class="q">Should every compound count toward a score?</h4>
 <p>Some users will want to track compounds that have no official daily amount, like the anthocyanins in blueberries. Without a target, there’s no reliable way to score them, so Probe lists the amount consumed separately from the score.</p>
-<p>I first tested a compromise: up to 10 bonus points, capped at the amounts used in studies. A second research review showed that those points could hide a missing nutrient, so I removed them.</p></div>
+<p>I first tested a compromise: compounds could add points to a score, capped at the amounts used in studies. A second research review showed that those points could mask missing nutrients, so I removed them.</p></div>
 <div class="decision"><header class="dec"><b aria-hidden="true">03</b><h3 class="big"><span class="vh">Decision 3: </span>Describe ingredients without grading them</h3></header>
 <p>Yuka and EWG’s Food Scores reduce a food to one number. That’s quick to read, but it hides how strong the evidence is and whether there’s enough of an ingredient to matter, which labels rarely say.</p>
 <div class="beside left"><div class="panel n1">
-<figure><span class="im"><img src="probe/img/review.webp" alt="Ingredient Review for today, with sodium nitrite under Identified concern in red, aspartame and carrageenan under Inconclusive evidence in yellow, and citric acid under No identified concern in green"></span><figcaption><b>Grouped by finding</b>Tap the date to change days.</figcaption></figure></div><div>
+<figure><span class="im"><img src="probe/img/review.webp" alt="Ingredient Review for today, with sodium nitrite under Identified concern in red, aspartame and carrageenan under Inconclusive evidence in yellow, and citric acid under No identified concern in green"></span><figcaption><b>Grouped by finding</b>Three plain labels, no score.</figcaption></figure></div><div>
 <h4 class="q">What I tried</h4>
 <ol class="tries"><li><b>A safety score.</b> It implied a precision that labels can’t support.</li>
-<li><b>A coverage ring.</b> It showed how much of the day’s food had a readable ingredient list. One drink raised it from 48% to 67%, even though nothing new was known about the other foods.</li>
+<li><b>A coverage ring.</b> It showed how much of the day’s food had an ingredient list on file. One drink raised it from 48% to 67%, even though nothing new was known about the other foods.</li>
 <li><b>Written findings.</b> Each ingredient gets one of three plain labels. I chose this.</li></ol>
 <dl class="labels"><div class="red"><dt>Identified concern</dt><dd>Evidence supports a specific risk.</dd></div><div class="yellow"><dt>Inconclusive evidence</dt><dd>Studies disagree or are too limited to say.</dd></div><div class="green"><dt>No identified concern</dt><dd>The review didn’t find a specific risk.</dd></div></dl></div>
 </div>
@@ -293,11 +293,10 @@ main{--measure:44rem}main section>p:not(.go),main .decision>p:not(.tag){max-widt
 </section>
 <section id="daily">
 <h2>Supporting the daily routine</h2>
-<p>My first Logbook pushed dinner off the screen. The grid keeps all four meals in view, and each one opens in place.</p><div class="panel n3">
+<p>My first Logbook pushed some buttons off the screen. The grid keeps all four meals in view, and each one opens in place.</p><div class="panel n3">
 <figure><span class="im"><img src="probe/img/log-stack.webp" srcset="probe/img/log-stack-s.webp 590w, probe/img/log-stack.webp 786w" sizes="(max-width:740px) 262px, 292px" alt="Logbook layout with stacked meal cards, where breakfast and lunch fill the screen"></span><figcaption><b>Stacked cards</b>Two meals fill the screen.</figcaption></figure>
-<figure><span class="im"><img src="probe/img/log-timeline.webp" srcset="probe/img/log-timeline-s.webp 590w, probe/img/log-timeline.webp 786w" sizes="(max-width:740px) 262px, 292px" alt="Logbook layout with meals along a vertical timeline"></span><figcaption><b>Timeline</b>Dinner still needs a scroll.</figcaption></figure>
+<figure><span class="im"><img src="probe/img/log-timeline.webp" srcset="probe/img/log-timeline-s.webp 590w, probe/img/log-timeline.webp 786w" sizes="(max-width:740px) 262px, 292px" alt="Logbook layout with meals along a vertical timeline"></span><figcaption><b>Timeline</b>Some buttons still require scrolling.</figcaption></figure>
 <figure class="pick"><span class="im"><video controls src="probe/video/meals.mp4" poster="probe/img/log.webp" width="590" height="1278" muted loop playsinline preload="metadata" role="img" aria-label="Lunch and then breakfast expanding in place to show each food and portion"></video></span><figcaption><b>Grid, final choice</b>A meal opens, and the others stay in view.</figcaption></figure></div>
-<p class="small">The first two layouts are redrawn in the current visual style.</p>
 <p>Plan starts with the day’s biggest nutrient gaps, then ranks foods by how much of those gaps a typical serving would fill.</p><div class="panel n3">
 <figure><span class="im"><video controls src="probe/video/plan.mp4" poster="probe/img/plan.webp" width="590" height="1278" muted loop playsinline preload="metadata" role="img" aria-label="Plan showing the biggest gaps, then filtered by Heart and Metabolism, then by Immune"></video></span><figcaption><b>Biggest gaps first</b>Tapping a score filters the page.</figcaption></figure>
 <figure><span class="im"><img src="probe/img/portion.webp" srcset="probe/img/portion-s.webp 590w, probe/img/portion.webp 786w" sizes="(max-width:740px) 262px, 292px" alt="One cup of blueberries on a portion ruler, with projected scores"></span><figcaption><b>Portion preview</b>See the effect before logging.</figcaption></figure>
@@ -307,9 +306,9 @@ main{--measure:44rem}main section>p:not(.go),main .decision>p:not(.tag){max-widt
 <h2>Typography and color</h2>
 <p>My brief asked for black and orange. I chose Midnight because its contrast makes the column heights easiest to read.</p>
 <div class="panel n3">
-<figure><span class="im"><img src="probe/img/white-blush.webp" alt="Home on white, with blush columns and bars"></span><figcaption><b>White and blush</b>Soft, but the columns recede.</figcaption></figure>
+<figure><span class="im"><img src="probe/img/white-blush.webp" alt="Home on white, with blush columns and bars"></span><figcaption><b>White and blush</b>The pale columns blend into the background.</figcaption></figure>
 <figure><span class="im"><img src="probe/img/black-orange.webp" srcset="probe/img/black-orange-s.webp 590w, probe/img/black-orange.webp 786w" sizes="(max-width:740px) 262px, 292px" alt="Home in black, with orange columns, bars and add button"></span><figcaption><b>Black and orange</b>The colors from my original brief.</figcaption></figure>
-<figure class=pick><span class="im"><img src="probe/img/home.webp" srcset="probe/img/home-s.webp 590w, probe/img/home.webp 786w" sizes="(max-width:740px) 262px, 292px" alt="Home in Midnight, with dark blue backgrounds and bright blue columns"></span><figcaption><b>Midnight, final choice</b>Height is the only signal.</figcaption></figure></div>
+<figure class=pick><span class="im"><img src="probe/img/home.webp" srcset="probe/img/home-s.webp 590w, probe/img/home.webp 786w" sizes="(max-width:740px) 262px, 292px" alt="Home in Midnight, with dark blue backgrounds and bright blue columns"></span><figcaption><b>Midnight, final choice</b>Bright columns stand out on the dark background.</figcaption></figure></div>
 <div class="types row">
 <figure><img src="probe/img/type-instrument.webp" alt="Digestive Function heading and score with the heading in Instrument Serif"><figcaption>Instrument Serif</figcaption></figure>
 <figure><img src="probe/img/type-outfit.webp" alt="Digestive Function heading and score with the heading in Outfit"><figcaption>Outfit</figcaption></figure>
@@ -330,14 +329,14 @@ main{--measure:44rem}main section>p:not(.go),main .decision>p:not(.tag){max-widt
 <ul class="rules"><li>Stop and ask when a task is unclear.</li><li>Never weaken a test to make it pass.</li><li>Report what was checked separately from what was assumed.</li></ul>
 <h3 class="sub3">How my feedback changed a screen</h3>
 <div class="change"><figure><img src="probe/img/change-before.webp" srcset="probe/img/change-before-s.webp 590w, probe/img/change-before.webp 786w" sizes="(max-width:740px) 262px, 292px" alt="Earlier score page with a score of 63 above three separate bars and a list of three nutrients"><figcaption><b>Before</b></figcaption></figure>
-<div class="said"><h4>My feedback</h4><p>“Bring back the glass ribbon, and run a line inside it that fills to match the score.”</p><p>“Do only a few nutrients really count toward each score? If there are more, keep the top ones here and add a See all button.”</p></div>
+<div class="said"><h4>My feedback</h4><p>Bring back the glass ribbon, and run a line inside it that fills to match the score.</p><p>The research supports more nutrients in this score than the screen shows. Lead with the top contributors, then add See all for the full list.</p></div>
 <figure><img src="probe/img/change-after.webp" srcset="probe/img/change-after-s.webp 590w, probe/img/change-after.webp 786w" sizes="(max-width:740px) 262px, 292px" alt="Revised score page with a glass ribbon filled to 56, four nutrients and a small See all link"><figcaption><b>After</b></figcaption></figure></div>
 <h3 class="sub3">What went wrong</h3>
 <div class="split first"><div>
 <h3>Passed UI, failed data coverage</h3>
 <p>Agents marked food search complete when it only ran on a small sample. I rejected it and supplied two USDA datasets.</p></div><div>
 <h3>Unassigned ownership caused duplicate work</h3>
-<p>Two agent sessions built the same food catalog. I compared them: all 152 portion weights matched, and eight names needed fixing before I merged them.</p></div></div>
+<p>Two parallel agent sessions both built the food catalog across isolated files. I compared them: all 152 portion weights matched, and eight names needed fixing before I merged them.</p></div></div>
 </section>
 <section id="next">
 <h2>What I’d test next</h2>
