@@ -183,7 +183,8 @@ main section>p:not(.go),main .why p{max-width:44rem}
 <p>I connected Claude directly to my Figma file. It sped up the building, but its main job was auditing: checking far more screens and combinations than I could by hand.</p>
 <ol class="path"><li><h3>Design</h3><p>I described a change, compared the options Claude mocked up and picked one. Claude then applied it across all 16 menus as editable Figma layers, which I reviewed and refined.</p></li>
 <li><h3>First audit</h3><p>I had Claude check whether each menu card opens the right item, and whether totals and allergy warnings match what’s selected.</p></li>
-<li><h3>Second audit</h3><p>I brought in ChatGPT as an independent reviewer with a wider scope: the menus, the nutrition math, and the rules for allergies, order limits and edit deadlines. The audit covered 315 menu cards and 162 ingredient combinations, and logged 26 issues.</p></li>
+<li><h3>Second audit</h3><p>I briefed ChatGPT to act as a QA lead: test every order flow from Home to receipt, report issues without editing the file, and pass a check only when the result was directly observed.</p></li>
+<li><h3>Rank by risk</h3><p>Issues were ranked by their effect on students, with wrong charges and misleading allergy warnings at the top. The audit covered 315 menu cards and 162 ingredient combinations, and logged 26 issues.</p></li>
 <li><h3>Decide and retest</h3><p>I chose which issues to fix and approved each rule change. Claude updated the prototype, then retested ordering, scheduling, editing, payment and allergy warnings.</p></li></ol>
 <h3 class="sub3g">What the audits caught</h3>
 <div class="split three"><div><h3>False allergy warnings</h3><p>In some tests, the prototype flagged allergens that weren’t present.</p></div>
